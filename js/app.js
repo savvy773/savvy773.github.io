@@ -204,12 +204,12 @@
   })();
 
   // ── PRISM showcase: tabs cross-fade the stage; one autoplay pass while visible, any input stops it ──
-  (function () {
-    const root = document.querySelector('.prism-showcase');
-    if (!root) return;
+  document.querySelectorAll('.prism-showcase').forEach((root) => {
     const tabs = [...root.querySelectorAll('[role="tab"]')];
     const slides = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
     const url = root.querySelector('.showcase-url b');
+    const badge = root.querySelector('.showcase-badge');
+    const badgeText = badge ? badge.textContent : '';
     const stage = root.querySelector('.showcase-stage');
     const STEP = 4800;
     let current = 0;
@@ -230,6 +230,7 @@
         slides[k].tabIndex = on ? 0 : -1;
       });
       url.textContent = slides[current].dataset.title;
+      if (badge) badge.textContent = slides[current].dataset.badge || badgeText;
       // replay the collection feed each time its tab opens
       const feed = slides[current].classList.contains('showcase-feed') ? slides[current] : null;
       if (feed && !reduced) {
@@ -286,7 +287,7 @@
       }, { threshold: 0.55 });
       io.observe(stage);
     }
-  })();
+  });
 
   // showcase slides carry a light and a dark screenshot; open whichever one the theme shows
   window.openShot = (link, event) => {
