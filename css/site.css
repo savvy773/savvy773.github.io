@@ -1145,6 +1145,8 @@ dialog.modal-frame::backdrop {
 /* PRISM showcase: tab list + browser-frame stage, slides stacked and cross-faded. */
 .prism-showcase { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 3.1fr); gap: 0.9rem; align-items: start; }
 .showcase-tabs { display: grid; gap: 0.4rem; }
+.showcase-head { grid-column: 1 / -1; margin: 1.2rem 0 -0.2rem; font-size: 1rem; font-weight: 700; color: var(--text); display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.showcase-head span { font-size: 0.78rem; font-weight: 500; color: var(--text-dim); }
 .showcase-tabs button { position: relative; overflow: hidden; display: block; width: 100%; text-align: left; font: inherit; color: var(--text-2); background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 0.6rem 0.75rem; cursor: pointer; transition: border-color 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease); }
 .showcase-tabs button:hover { border-color: var(--border-hi); color: var(--text); }
 .showcase-tabs button[aria-selected="true"] { border-color: var(--accent-2); background: var(--accent-muted); color: var(--text); }
@@ -1622,29 +1624,33 @@ body[data-page="projects"] .topnav [data-nav="projects"] { color: var(--text); b
   .topnav a { padding: 6px 9px; }
 }
 
-/* ── Video page: featured film with chapters, device clips, AI pipeline ── */
+/* ── Video page: card gallery, chapter chips ── */
 body[data-page="video"] .topnav [data-nav="video"] { color: var(--text); background: color-mix(in srgb, var(--text) 7%, transparent); }
-.film { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 1.2rem; padding: 0.6rem; border-radius: 18px; background: var(--paper); align-items: start; }
-.film-player video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #111; }
-.film-info { display: grid; gap: 0.6rem; padding: 0.6rem 0.6rem 0.6rem 0; min-width: 0; }
-.film-title { margin: 0; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.025em; }
-.film-desc { margin: 0; font-size: 0.86rem; line-height: 1.65; color: var(--text-2); word-break: keep-all; }
 .film-chapters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
 .film-chapters button { display: flex; gap: 6px; align-items: baseline; min-width: 0; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--paper); color: var(--text); font: inherit; font-size: 0.74rem; text-align: left; cursor: pointer; transition: border-color 0.15s var(--ease), background 0.15s var(--ease); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .film-chapters button span { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 600; }
 .film-chapters button:hover { border-color: var(--accent); background: var(--accent-soft); }
 .film-chapters button[aria-current="true"] { border-color: var(--accent); background: var(--accent-soft); }
-.video-sub { margin-top: 2.2rem; }
-.video-steps { list-style: none; margin: 0.2rem 0 0; padding: 0; display: grid; gap: 4px; counter-reset: vstep; }
-.video-steps li { display: flex; gap: 8px; align-items: baseline; font-size: 0.8rem; color: var(--text-2); counter-increment: vstep; }
-.video-steps li::before { content: counter(vstep); flex-shrink: 0; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-size: 0.68rem; font-weight: 700; }
-.video-steps b { color: var(--text); font-weight: 600; white-space: nowrap; }
-.video-pipeline { margin-top: 0; }
+/* video gallery: small cards, several per row (like the PRISM marketing gallery) */
+.vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; align-items: start; }
+.vcard { display: grid; gap: 0.7rem; padding: 0.5rem; border-radius: 16px; background: var(--paper); min-width: 0; }
+.vcard-media { border-radius: 11px; overflow: hidden; background: #111; }
+.vcard-media video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #111; }
+.vcard-dur { position: absolute; right: 8px; bottom: 8px; padding: 1px 7px; border-radius: 6px; background: rgba(0, 0, 0, 0.72); color: #fff; font-size: 0.72rem; font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; }
+.player.is-started .vcard-dur { display: none; }
+.vcard .player-play { width: 52px; height: 52px; margin: -26px 0 0 -26px; }
+.vcard .player-play svg { width: 24px; height: 24px; }
+.vcard-body { display: grid; gap: 0.4rem; padding: 0 0.4rem 0.4rem; min-width: 0; }
+.vcard-title { margin: 0; font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; }
+.vcard-desc { margin: 0; font-size: 0.8rem; line-height: 1.6; color: var(--text-2); word-break: keep-all; }
+.vcard-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.vcard-tags span { font-size: 0.7rem; padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-2); }
+.vcard-more summary { cursor: pointer; font-size: 0.76rem; font-weight: 600; color: var(--accent); width: max-content; }
+.vcard-more .film-chapters { margin-top: 0.45rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vcard-more .film-chapters button { font-size: 0.74rem; }
 .entry-media--play::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: rgba(0, 0, 0, 0.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='white'/%3E%3C/svg%3E") 55% 50% / 26px no-repeat; transition: transform 0.2s var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .entry-card:hover .entry-media--play::after { transform: scale(1.06); } }
 .nav-long { display: inline; }
-@media (max-width: 1000px) { .film { grid-template-columns: 1fr; } .film-info { padding: 0.4rem 0.5rem 0.5rem; } }
-@media (max-width: 720px) { .film-chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .nav-long { display: none; } }
 
 /* tap-to-play video: a big centred button until playback starts, then native controls */
@@ -1657,7 +1663,6 @@ body[data-page="video"] .topnav [data-nav="video"] { color: var(--text); backgro
 .player-play:hover { background: var(--accent); transform: scale(1.05); }
 .player-play:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .player.is-started .player-play { display: none; }
-.film-player.player video { border-radius: 12px; }
 
 /* the two intro cards share one layout: icon, text from the same x, stack chips on the same bottom line */
 .context-grid { align-items: stretch; }
@@ -1762,21 +1767,6 @@ body[data-page="video"] .topnav .nav-video { color: var(--nav-c); background: co
 [data-icon="vite"] { --icon-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13.056 23.238a.57.57 0 0 1-1.02-.355v-5.202c0-.63-.512-1.143-1.144-1.143H5.148a.57.57 0 0 1-.464-.903l3.777-5.29c.54-.753 0-1.804-.93-1.804H.57a.574.574 0 0 1-.543-.746.6.6 0 0 1 .08-.157L5.008.78a.57.57 0 0 1 .467-.24h14.589a.57.57 0 0 1 .466.903l-3.778 5.29c-.54.755 0 1.806.93 1.806h5.745c.238 0 .424.138.513.322a.56.56 0 0 1-.063.603z'/%3E%3C/svg%3E"); --icon-color: #9135FF; }
 [data-icon="vuedotjs"] { --icon-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M24%2C1.61H14.06L12%2C5.16%2C9.94%2C1.61H0L12%2C22.39ZM12%2C14.08%2C5.16%2C2.23H9.59L12%2C6.41l2.41-4.18h4.43Z'/%3E%3C/svg%3E"); --icon-color: #4FC08D; }
 
-/* vertical (9:16) film: a narrow phone-shaped player beside the notes */
-.film--vertical { grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr); }
-.film--vertical .film-player { max-width: 360px; width: 100%; justify-self: center; }
-.film--vertical .film-player video { aspect-ratio: 9 / 16; }
-@media (max-width: 1000px) { .film--vertical { grid-template-columns: 1fr; } .film--vertical .film-player { max-width: 320px; } }
-
-/* the pixel short sits at the end as a compact card */
-.film--small { grid-template-columns: 200px minmax(0, 1fr); gap: 1rem; }
-.film--small .film-player { max-width: 200px; }
-.film--small .film-title { font-size: 1.05rem; }
-.film--small .film-desc, .film--small .video-steps li { font-size: 0.78rem; }
-.film--small .player-play { width: 52px; height: 52px; margin: -26px 0 0 -26px; }
-.film--small .player-play svg { width: 24px; height: 24px; }
-@media (max-width: 1000px) { .film--small { grid-template-columns: 160px minmax(0, 1fr); } .film--small .film-player { max-width: 160px; } }
-@media (max-width: 560px) { .film--small { grid-template-columns: 1fr; } .film--small .film-player { max-width: 200px; } }
 
 /* pointer spotlight on cards: one gradient layer that fades in on hover, no layout or transform */
 .repo-card::before, .entry-card::before {

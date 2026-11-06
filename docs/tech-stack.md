@@ -100,7 +100,7 @@ savvy773.github.io/
 | **모달** | 네이티브 `<dialog>` + iframe (`?v=timestamp` 캐시 무효화) |
 | **Reveal** | `IntersectionObserver` + `content-visibility: auto`, 섹션 1회 등장 |
 | **카드 틸트** | `repo-card` / `tl-item`에 `mousemove` 기반 3D 틸트 (hover + fine pointer 전용, `reduced-motion` 제외) |
-| **PRISM 쇼케이스** | 탭 5개 + 브라우저 프레임 스테이지, 화면에 들어오면 1회 자동 재생 후 정지(입력 시 즉시 정지) |
+| **PRISM 쇼케이스** | ERP 7탭 · Workspace 4탭, 브라우저 프레임 스테이지(슬라이드별 가림 배지), 화면에 들어오면 1회 자동 재생 후 정지(입력 시 즉시 정지) |
 | **Journey 업무 기록** | PC 3열·태블릿 2열·모바일 1열의 간결한 문서 카드 |
 | **탑바** | 스크롤 시 `.is-scrolled` |
 

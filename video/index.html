@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=optional">
 <script type="speculationrules">{"prefetch":[{"urls":["/","/projects/","/projects/prism/"],"eagerness":"eager"}],"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/resume/*"}},{"not":{"href_matches":"/journey/*"}},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
-<link rel="stylesheet" href="/css/site.css?v=780542db0632">
+<link rel="stylesheet" href="/css/site.css?v=9bd538199109">
 <!-- /shared:head -->
 </head>
 <body data-page="video">
@@ -64,80 +64,71 @@
     <section class="page-section" id="video">
       <div class="section-head">
         <h1 class="page-title">영상 제작</h1>
-        <p class="section-sub">코드로 만드는 영상 · 2D 애니메이션 · AI 영상 생성</p>
+        <p class="section-sub">코드로 만드는 영상 · AI 영상 생성 · 2D 애니메이션</p>
       </div>
 
-      <article class="film glass">
-        <div class="film-player player">
-          <video id="filmVideo" data-player playsinline preload="none" width="1920" height="1080" poster="/assets/video/prism-intro-ko-poster.jpg" aria-label="3분 만에 보는 PRISM 소개 영상">
-            <source src="https://media.juns.win/video/prism-intro-ko.mp4" type="video/mp4">
-            <track kind="captions" srclang="ko" label="한국어" src="/assets/video/prism-intro-ko.vtt">
-          </video>
-          <span class="player-hit" aria-hidden="true"></span><button type="button" class="player-play" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-        </div>
-        <div class="film-info">
-          <span class="entry-kicker">대표작 · 3분 33초</span>
-          <h2 class="film-title">3분 만에 보는 PRISM</h2>
-          <p class="film-desc">직접 만든 사내 플랫폼 PRISM을 소개하는 영상입니다. 장면·캐릭터·자막·내레이션까지 모두 코드로 만들었습니다. 대본 파일 하나를 고치면 바뀐 장면만 다시 렌더링합니다.</p>
-          <div class="film-chapters" data-video="filmVideo" aria-label="챕터 (누르면 그 장면으로 이동)">
-            <button type="button" data-t="0"><span>0:00</span>인트로</button>
-            <button type="button" data-t="11"><span>0:11</span>문제</button>
-            <button type="button" data-t="40"><span>0:40</span>PRISM 소개</button>
-            <button type="button" data-t="60"><span>1:00</span>Workspace</button>
-            <button type="button" data-t="96"><span>1:36</span>ERP</button>
-            <button type="button" data-t="121"><span>2:01</span>연결</button>
-            <button type="button" data-t="133"><span>2:13</span>무엇이 좋아질까</button>
-            <button type="button" data-t="166"><span>2:46</span>함께하는 하루</button>
-            <button type="button" data-t="193"><span>3:13</span>정리</button>
+      <div class="vgrid">
+        <article class="vcard glass">
+          <div class="vcard-media player">
+            <video id="filmVideo" data-player playsinline preload="none" width="1920" height="1080" poster="/assets/video/prism-intro-ko-poster.jpg" aria-label="3분 만에 보는 PRISM 소개 영상">
+              <source src="https://media.juns.win/video/prism-intro-ko.mp4" type="video/mp4">
+              <track kind="captions" srclang="ko" label="한국어" src="/assets/video/prism-intro-ko.vtt">
+            </video>
+            <span class="player-hit" aria-hidden="true"></span><button type="button" class="player-play" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><span class="vcard-dur">3:33</span>
           </div>
-          <div class="entry-facts"><span><b>Remotion</b> React·TypeScript</span><span><b>Gemini</b> TTS 내레이션</span><span><b>자막·챕터</b> 자동 생성</span><span><b>1920×1080</b> 30fps</span></div>
-        </div>
-      </article>
+          <div class="vcard-body">
+            <span class="entry-kicker">코드로 만든 영상 · 대표작</span>
+            <h2 class="vcard-title">3분 만에 보는 PRISM</h2>
+            <p class="vcard-desc">직접 만든 사내 플랫폼 PRISM 소개 영상. 장면·캐릭터·자막·내레이션까지 모두 코드로 만들고, 대본을 고치면 바뀐 장면만 다시 렌더링합니다.</p>
+            <div class="vcard-tags"><span>Remotion</span><span>Gemini TTS</span><span>자막·챕터 자동</span></div>
+            <details class="vcard-more">
+              <summary>챕터 9개</summary>
+              <div class="film-chapters" data-video="filmVideo" aria-label="챕터 (누르면 그 장면으로 이동)">
+                <button type="button" data-t="0"><span>0:00</span>인트로</button>
+                <button type="button" data-t="11"><span>0:11</span>문제</button>
+                <button type="button" data-t="40"><span>0:40</span>PRISM 소개</button>
+                <button type="button" data-t="60"><span>1:00</span>Workspace</button>
+                <button type="button" data-t="96"><span>1:36</span>ERP</button>
+                <button type="button" data-t="121"><span>2:01</span>연결</button>
+                <button type="button" data-t="133"><span>2:13</span>무엇이 좋아질까</button>
+                <button type="button" data-t="166"><span>2:46</span>함께하는 하루</button>
+                <button type="button" data-t="193"><span>3:13</span>정리</button>
+              </div>
+            </details>
+          </div>
+        </article>
 
-      <div class="section-head video-sub">
-        <h2>AI 영상 생성</h2>
-        <p class="section-sub">대본 한 편을 장면 계획·참조 이미지·샷 생성·자막까지 자동으로</p>
-      </div>
-      <article class="film film--ai glass">
-        <div class="film-player player">
-          <video data-player playsinline preload="none" width="1280" height="720" poster="/assets/video/ai-market-poster.jpg" aria-label="AI 생성 영상 예시: 고려 장터에 자판기가 생겼다">
-            <source src="https://media.juns.win/video/ai-market.mp4" type="video/mp4">
-            <track kind="captions" srclang="ko" label="한국어" src="/assets/video/ai-market.vtt">
-          </video>
-          <span class="player-hit" aria-hidden="true"></span><button type="button" class="player-play" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-        </div>
-        <div class="film-info">
-          <span class="entry-kicker">실험 · 6초 샷</span>
-          <h2 class="film-title">고려 장터에 자판기가 생겼다</h2>
-          <p class="film-desc">한국어 대본을 넣으면 인물·배경을 정리한 장면 계획을 만들고, 같은 인물이 샷마다 똑같이 나오도록 참조 이미지를 먼저 그린 뒤 영상 샷을 생성합니다. 대사는 자막으로 붙습니다.</p>
-          <ol class="video-steps">
-            <li><b>대본</b><span>장면·인물·대사를 한국어로</span></li>
-            <li><b>장면 계획</b><span>샷 목록과 인물 설정(JSON)</span></li>
-            <li><b>참조 이미지</b><span>Nano Banana로 인물·배경 고정</span></li>
-            <li><b>샷 생성</b><span>Veo 3.1 · Omni 비교 후 선택</span></li>
-            <li><b>자막 합성</b><span>대사 타이밍으로 SRT 생성</span></li>
-          </ol>
-        </div>
-      </article>
+        <article class="vcard glass">
+          <div class="vcard-media player">
+            <video data-player playsinline preload="none" width="1280" height="720" poster="/assets/video/ai-market-poster.jpg" aria-label="AI 생성 영상 예시: 고려 장터에 자판기가 생겼다">
+              <source src="https://media.juns.win/video/ai-market.mp4" type="video/mp4">
+              <track kind="captions" srclang="ko" label="한국어" src="/assets/video/ai-market.vtt">
+            </video>
+            <span class="player-hit" aria-hidden="true"></span><button type="button" class="player-play" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><span class="vcard-dur">0:06</span>
+          </div>
+          <div class="vcard-body">
+            <span class="entry-kicker">AI 영상 생성 · 실험</span>
+            <h2 class="vcard-title">고려 장터에 자판기가 생겼다</h2>
+            <p class="vcard-desc">한국어 대본에서 장면 계획을 만들고, 같은 인물이 샷마다 똑같이 나오도록 참조 이미지를 먼저 그린 뒤 샷을 생성해 자막까지 붙였습니다.</p>
+            <div class="vcard-tags"><span>Veo 3.1</span><span>Nano Banana</span><span>장면 계획 JSON</span></div>
+          </div>
+        </article>
 
-      <div class="section-head video-sub">
-        <h2>2D 애니메이션</h2>
-        <p class="section-sub">이미지·음원 생성 없이 모든 픽셀과 소리를 코드 데이터로 · YouTube Shorts</p>
+        <article class="vcard vcard--vertical glass">
+          <div class="vcard-media player">
+            <video data-player playsinline preload="none" width="1080" height="1920" poster="/assets/video/dot-lotto-v2-poster.jpg" aria-label="2D 애니메이션 단편: 로또 전 / 후">
+              <source src="https://media.juns.win/video/dot-lotto-v2.mp4" type="video/mp4">
+            </video>
+            <span class="player-hit" aria-hidden="true"></span><button type="button" class="player-play" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><span class="vcard-dur">0:56</span>
+          </div>
+          <div class="vcard-body">
+            <span class="entry-kicker">2D 애니메이션 · 9:16 Shorts</span>
+            <h2 class="vcard-title">로또 전 / 후</h2>
+            <p class="vcard-desc">반지하 라면에서 부모님 세계여행까지를 그린 픽셀아트 단편. 그림·글자·효과음·배경음을 외부 소스 없이 코드로 한 점씩 정의했습니다.</p>
+            <div class="vcard-tags"><span>TypeScript</span><span>FFmpeg</span><span>외부 이미지·음원 0개</span></div>
+          </div>
+        </article>
       </div>
-      <article class="film film--vertical film--small glass">
-        <div class="film-player player">
-          <video data-player playsinline preload="none" width="1080" height="1920" poster="/assets/video/dot-lotto-v2-poster.jpg" aria-label="2D 애니메이션 단편: 로또 전 / 후">
-            <source src="https://media.juns.win/video/dot-lotto-v2.mp4" type="video/mp4">
-          </video>
-          <span class="player-hit" aria-hidden="true"></span><button type="button" class="player-play" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-        </div>
-        <div class="film-info">
-          <span class="entry-kicker">2D 애니메이션 단편 · 56초 · 9:16</span>
-          <h2 class="film-title">로또 전 / 후</h2>
-          <p class="film-desc">반지하에서 라면을 먹던 주인공이 복권에 당첨되고, 1년 뒤 부모님을 세계여행 보내 드리기까지를 픽셀아트로 그린 단편입니다. 그림·글자·효과음·배경음 모두 외부 소스 없이 코드로 한 점씩 정의하고 합성했습니다.</p>
-          <div class="entry-facts"><span><b>TypeScript</b> Node</span><span><b>FFmpeg</b> librsvg</span><span><b>0개</b> 외부 이미지·음원</span><span><b>1080×1920</b> 30fps</span></div>
-        </div>
-      </article>
     </section>
 
 <!-- shared:footer -->
@@ -164,6 +155,6 @@
     <iframe id="modalIframe" src="about:blank" title="문서 미리보기" loading="lazy"></iframe>
   </dialog>
 <!-- /shared:dialog -->
-  <script src="/js/app.js?v=4e83a7a1b217"></script>
+  <script src="/js/app.js?v=6de6564697e3"></script>
 </body>
 </html>
