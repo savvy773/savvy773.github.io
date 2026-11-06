@@ -67,11 +67,11 @@
           <div class="prism-badges"><span>사내 프로젝트</span><span class="is-live">웹 개발 완료 · 운영 중</span></div>
           <h1 class="prism-title" id="prismFeatureTitle">PRISM Workspace + ERP</h1>
           <p class="prism-lede">사내 업무 플랫폼을 1인 개발로 처음부터 설계·구축했습니다.</p>
-          <p>빈 저장소에서 시작해 업무 흐름 분석, 데이터 모델, 화면, API, 데이터 수집 자동화, 배포·운영까지 완성했습니다. 흩어진 쇼핑몰·결제·이카운트 자료를 한곳에 모아 정산·대사·경영 보고까지 이어지게 만들었습니다.</p>
+          <p>빈 저장소에서 시작해 업무 흐름 분석, 데이터 모델, 화면, API, 데이터 수집 자동화, 배포·운영까지 완성했습니다. 흩어진 쇼핑몰·결제·이카운트·Amaranth 자료를 한곳에 모아 정산·대사·경영 보고로 잇고, 구매 결재·발주·재고·CS·인사까지 한 시스템에서 처리합니다.</p>
           <ul class="prism-facts" aria-label="PRISM 규모">
             <li><strong>1인</strong><span>기획·설계·개발·운영</span></li>
             <li><strong>3개</strong><span>서비스 WEB·ERP·Auth</span></li>
-            <li><strong>19개</strong><span>운영 중인 ERP 화면</span></li>
+            <li><strong>49개</strong><span>운영 중인 ERP 화면</span></li>
           </ul>
         </div>
         <div class="prism-scope">
@@ -84,7 +84,7 @@
           </ul>
         </div>
         <ol class="prism-pipeline" aria-label="PRISM 데이터 흐름">
-          <li><strong>자동 수집</strong><span>Cafe24 · Shopify · 이카운트 · 결제사</span></li>
+          <li><strong>자동 수집</strong><span>쇼핑몰 · 결제사 · 이카운트 · Amaranth · SharePoint</span></li>
           <li><strong>Staging 검증</strong><span>엑셀 Import · 중복 · 기준정보 대조</span></li>
           <li><strong>승인</strong><span>담당자 확인 후 원장 반영</span></li>
           <li><strong>매출 원장</strong><span>채널 · 팀 · 거래처 · 품목</span></li>
@@ -164,13 +164,15 @@
           <div class="prism-block">
             <h4 id="prismBuiltTitle">완성한 기능</h4>
             <ul>
-              <li><b>Workspace</b> 문서 허브 · 주간업무 · 프로젝트</li>
-              <li><b>데이터 수집</b> Cafe24 · Shopify · 이카운트 · 결제사 자동 수집 (API · Playwright)</li>
-              <li><b>데이터 반영</b> 엑셀 Import → Staging 검증·승인 → 기준정보</li>
+              <li><b>Workspace</b> 문서 공간 · 주간업무 · 팀 일정·체크리스트 · 1:1 메시지 · 문의 게시판 · 마케팅 갤러리 · 알림</li>
+              <li><b>데이터 수집</b> Cafe24 · Shopify · 스마트스토어 · 이카운트 · Amaranth · SharePoint BOM 자동 수집 (API · Playwright)</li>
+              <li><b>데이터 반영</b> 엑셀 Import → Staging 검증·승인 → 기준정보(거래처·품목·BOM·창고)</li>
               <li><b>매출 원장</b> 승인된 매출을 채널·팀·거래처·품목별 조회</li>
-              <li><b>회계·보고</b> 월 정산표 · 재경 대사 · 월간 실적 · 품목 포트폴리오 · 경영 보고 · 매출 분석</li>
+              <li><b>구매·재고</b> 구매요청·발주 결재선 · 분할 납기 · 선적·통관 · 부족 계산(MPS × BOM − 재고 − 발주 잔량) · 재고 실사</li>
+              <li><b>CS·HR</b> 상담 입력 · 클레임·A/S 이력 · 직원 인사정보(그룹웨어 조직도 연동)</li>
+              <li><b>회계·보고</b> 월 정산표 · 사업부·제휴몰 매출 대사 · 월간·주간 실적 · 품목 포트폴리오 · CS 운영 · S&amp;OP</li>
             </ul>
-            <p class="prism-next">다음 단계: 구매 · 재고 · 생산 · HR 모듈</p>
+            <p class="prism-next">다음 단계: 생산 관리 · 전표·결산 · 근태·총무 · 손익 분석</p>
           </div>
           <div class="prism-block">
             <h4 id="prismDesignTitle">설계 포인트</h4>
@@ -179,7 +181,9 @@
               <li>서비스마다 UI와 API를 이미지 하나로 배포, 태그 하나로 롤백</li>
               <li>OpenAPI 명세에서 TypeScript 클라이언트 자동 생성</li>
               <li>PostgreSQL 하나로 데이터 · 작업 큐 · 세션 처리 (Redis 없음)</li>
-              <li>Caddy 호스트 분기, 수집은 systemd 타이머, pg_dump 백업</li>
+              <li>Caddy 호스트 분기, 수집은 systemd 타이머, pg_dump + R2 원격 백업</li>
+              <li>새 서버 복구 리허설로 복구 절차·소요 시간 검증</li>
+              <li>보안 점검: 개인정보 마스킹 · 외부 이미지 SSRF 차단 · 로그인 보호</li>
             </ul>
           </div>
           <div class="prism-block">
