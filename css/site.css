@@ -1632,18 +1632,18 @@ body[data-page="video"] .topnav [data-nav="video"] { color: var(--text); backgro
 .film-chapters button:hover { border-color: var(--accent); background: var(--accent-soft); }
 .film-chapters button[aria-current="true"] { border-color: var(--accent); background: var(--accent-soft); }
 /* video gallery: small cards, several per row (like the PRISM marketing gallery) */
-.vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; align-items: start; }
-.vcard { display: grid; gap: 0.7rem; padding: 0.5rem; border-radius: 16px; background: var(--paper); min-width: 0; }
+.vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; align-items: stretch; }
+.vcard { display: flex; flex-direction: column; gap: 0.7rem; padding: 0.5rem; border-radius: 16px; background: var(--paper); min-width: 0; }
 .vcard-media { border-radius: 11px; overflow: hidden; background: #111; }
 .vcard-media video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #111; }
 .vcard-dur { position: absolute; right: 8px; bottom: 8px; padding: 1px 7px; border-radius: 6px; background: rgba(0, 0, 0, 0.72); color: #fff; font-size: 0.72rem; font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; }
 .player.is-started .vcard-dur { display: none; }
 .vcard .player-play { width: 52px; height: 52px; margin: -26px 0 0 -26px; }
 .vcard .player-play svg { width: 24px; height: 24px; }
-.vcard-body { display: grid; gap: 0.4rem; padding: 0 0.4rem 0.4rem; min-width: 0; }
+.vcard-body { flex: 1; display: flex; flex-direction: column; gap: 0.4rem; padding: 0 0.4rem 0.4rem; min-width: 0; }
 .vcard-title { margin: 0; font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; }
-.vcard-desc { margin: 0; font-size: 0.8rem; line-height: 1.6; color: var(--text-2); word-break: keep-all; }
-.vcard-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.vcard-desc { margin: 0; font-size: 0.8rem; line-height: 1.6; min-height: calc(1.6em * 3); color: var(--text-2); word-break: keep-all; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.vcard-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; }
 .vcard-tags span { font-size: 0.7rem; padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-2); }
 .vcard-more summary { cursor: pointer; font-size: 0.76rem; font-weight: 600; color: var(--accent); width: max-content; }
 .vcard-more .film-chapters { margin-top: 0.45rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1794,3 +1794,25 @@ body[data-page="video"] .topnav .nav-video { color: var(--nav-c); background: co
   .reveal-section.will-reveal:not(.in-view) .tl-item,
   .reveal-section.will-reveal:not(.in-view) .entry-card { opacity: 1; transform: none; }
 }
+
+/* visual page: section heads, jump chips, link cards, 3D viewer cards */
+.vjump { display: flex; gap: 6px; flex-wrap: wrap; }
+.vjump a { font-size: 0.78rem; padding: 4px 12px; border: 1px solid var(--border); border-radius: 999px; color: var(--text-2); text-decoration: none; background: var(--paper); }
+.vjump a:hover { border-color: var(--accent); color: var(--text); }
+.vjump b { color: var(--accent); font-weight: 600; margin-left: 2px; }
+.vsec { margin: 2rem 0 0.8rem; font-size: 1.05rem; font-weight: 700; display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; scroll-margin-top: 80px; }
+.vsec:first-of-type { margin-top: 0.4rem; }
+.vsec span { font-size: 0.78rem; font-weight: 500; color: var(--text-dim); }
+.vcard--link { color: inherit; text-decoration: none; transition: border-color 0.2s var(--ease), transform 0.2s var(--ease); }
+.vcard--link:hover { transform: translateY(-2px); }
+.vcard--link .vcard-title { display: block; }
+.vcard-media { position: relative; display: block; }
+.vcard-media > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+.m3d { background: #e6e6e7; }
+.m3d > img { object-fit: contain; object-position: center; }
+.m3d-go { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); border: 0; border-radius: 999px; padding: 6px 14px; background: rgba(17, 18, 20, 0.78); color: #fff; font: inherit; font-size: 0.76rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.m3d-go small { font-weight: 500; opacity: 0.7; margin-left: 4px; }
+.m3d-go:hover { background: var(--accent); }
+.m3d.is-loading .m3d-go { opacity: 0.6; pointer-events: none; }
+.m3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.m3d.is-live > img, .m3d.is-live .m3d-go { visibility: hidden; }
