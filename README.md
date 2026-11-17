@@ -14,7 +14,7 @@
 
 <br>
 
-1인으로 만든 사내 ERP, 직접 쓰려고 만든 오픈소스 도구, 코드로 만든 영상을 한곳에 모은 채용용 포트폴리오입니다. 홈에서 요약을 보고, 상단 메뉴의 PRISM ERP · 개인 프로젝트 · 비주얼 페이지에서 자세히 봅니다.
+1인으로 만든 사내 ERP, 직접 쓰려고 만든 오픈소스 도구, 코드로 만든 영상을 한곳에 모은 채용용 포트폴리오입니다. 홈에서 요약을 보고, 상단 메뉴의 ERP Solution과 Personal(개인 프로젝트 · 비주얼 · GitHub)에서 자세히 봅니다.
 
 ## Live
 
@@ -28,7 +28,7 @@
 
 - 빌드 도구 없는 **HTML / CSS / JS** 4페이지, 공통 머리말·메뉴는 `version-assets.mjs`가 홈에서 복사
 - **PRISM 쇼케이스**: 실제 ERP 화면 7개 + Workspace 협업 화면 4개(수치·이름·댓글 가림, 라이트/다크 각각), 수집 데이터가 한 줄씩 쌓이는 목록
-- **비주얼**: 영상 · WEB · 3D 작은 카드 갤러리 — 코드로 만든 PRISM 소개 영상(챕터), Blender 3D 캐릭터 영상, AI 영상 생성, 픽셀 2D 애니메이션, HTML 캐릭터 시트 4개, 브라우저에서 돌려 보는 3D 모델 2개(three.js, 누를 때만 로드)
+- **비주얼**: 영상 · WEB · 3D 작은 카드 갤러리 — 코드로 만든 PRISM 소개 영상(챕터), Blender 3D 캐릭터 영상, HTML 캐릭터 시트 4개, 브라우저에서 돌려 보는 3D 모델 2개(three.js, 누를 때만 로드)
 - 뉴트럴 + 에메랄드 테마, 폰·PC 설정을 따르는 라이트/다크와 직접 고르는 토글, 브라우저 강제 다크 차단
 - 페이지 이동은 미리 받아 두기(prefetch·prerender)와 짧은 화면 전환, 같은 페이지 안에서는 스크롤 없이 바로 이동
 - 레이아웃 흔들림(CLS) 0: 새로고침·메뉴 이동·느린 이미지·모바일까지 헤드리스로 점검
@@ -45,7 +45,7 @@ PRISM Workspace + ERP를 1인 개발로 처음부터 설계·React/TypeScript �
 | **홈 `/`** | 소개·경력 요약(기술 칩), PRISM ERP 카드, 개인 프로젝트 3개, 영상 카드 |
 | **개인 프로젝트 `/projects/`** | 공개 프로젝트 6개(ai-analysis, ubuntu-scr-saver, web-ai-usage, app-yt-subs, dpi-bye, stt-whisper), 분야별 필터, 업무 도구와 기록 5개 |
 | **PRISM ERP `/projects/prism/`** | 1인 구축 사례: 데이터 흐름, 실제 화면 쇼케이스(수치 가림), 완성 기능·설계 포인트·기술 스택 |
-| **비주얼 `/visual/`** | 영상 4 + 뮤직비디오 링크(music.juns.win) · WEB 캐릭터 시트 4 · 3D 모델 2를 작은 카드로(옛 `/video/`는 `_redirects`로 이동). 3D는 `assets/3d/*.glb`를 three.js(jsdelivr, import map)로 누를 때만 불러옴. 영상 파일은 R2 `juns-media`(media.juns.win)에서 제공 |
+| **비주얼 `/visual/`** | 영상 2 · WEB 캐릭터 시트 4 · 3D 모델 2를 작은 카드로(옛 `/video/`는 `_redirects`로 이동). 3D는 `assets/3d/*.glb`를 three.js(jsdelivr, import map)로 누를 때만 불러옴. 영상 파일은 R2 `juns-media`(media.juns.win)에서 제공 |
 | **이력서** | 모달로 바로 보는 이력서 (`resume/resume.html`), 사이트 테마를 따라감 |
 
 ## Structure

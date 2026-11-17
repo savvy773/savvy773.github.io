@@ -4,6 +4,21 @@
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Top nav panel: opens on hover (mouse) or tap/Enter (touch, keyboard); closes on leave, outside tap or Escape.
+  document.querySelectorAll('.nav-menu').forEach((menu) => {
+    const btn = menu.querySelector('.nav-menu-btn');
+    const set = (on) => { menu.classList.toggle('open', on); btn.setAttribute('aria-expanded', String(on)); };
+    let timer;
+    if (matchMedia('(hover: hover)').matches) {
+      menu.addEventListener('pointerenter', () => { clearTimeout(timer); set(true); });
+      menu.addEventListener('pointerleave', () => { timer = setTimeout(() => set(false), 140); });
+    }
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    menu.addEventListener('focusout', (e) => { if (!menu.contains(e.relatedTarget)) set(false); });
+    menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { set(false); btn.focus(); } });
+    document.addEventListener('pointerdown', (e) => { if (!menu.contains(e.target)) set(false); });
+  });
+
   // Project map: each field reveals the tools that belong to it.
   const projectMap = document.querySelector('.project-map');
   const projectResult = document.querySelector('.project-result');

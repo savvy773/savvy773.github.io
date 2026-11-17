@@ -1816,3 +1816,33 @@ body[data-page="video"] .topnav .nav-video { color: var(--nav-c); background: co
 .m3d.is-loading .m3d-go { opacity: 0.6; pointer-events: none; }
 .m3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
 .m3d.is-live > img, .m3d.is-live .m3d-go { visibility: hidden; }
+
+/* ── Top nav v3: ERP stands alone; Personal opens a small panel (hover on desktop, tap on touch) ── */
+.nav-menu { position: relative; display: flex; }
+.nav-menu-btn { display: flex; align-items: center; gap: 0.4rem; padding: 6px 9px 6px 11px; border: 0; border-radius: 999px; background: transparent; color: var(--text-2); font: inherit; font-size: 13px; line-height: 1.4; font-weight: 600; letter-spacing: -0.005em; cursor: pointer; transition: color 0.2s, background 0.2s; }
+.nav-personal { --nav-c: #7c5cd6; --nav-m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 3 9 5-9 5-9-5 9-5Z'/%3E%3Cpath d='m3 13 9 5 9-5'/%3E%3C/svg%3E"); }
+:root[data-theme="dark"] .nav-personal { --nav-c: #b39cf5; }
+.nav-caret { width: 11px; height: 11px; opacity: 0.7; transition: transform 0.2s var(--ease); }
+.nav-menu-btn:hover, .nav-menu.open .nav-menu-btn { color: var(--text); background: color-mix(in srgb, var(--nav-c) 10%, transparent); }
+.nav-menu.open .nav-caret { transform: rotate(180deg); }
+body[data-page="projects"] .nav-personal, body[data-page="video"] .nav-personal { color: var(--nav-c); background: color-mix(in srgb, var(--nav-c) 13%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--nav-c) 28%, transparent); }
+.nav-pop { position: absolute; top: calc(100% + 10px); right: -6px; z-index: 60; display: grid; gap: 2px; width: max-content; min-width: 228px; padding: 6px; border: 1px solid var(--border-hi); border-radius: 16px; background: var(--paper); box-shadow: var(--shadow-lg); opacity: 0; visibility: hidden; transform: translateY(-4px) scale(0.98); transform-origin: top right; transition: opacity 0.16s var(--ease), transform 0.16s var(--ease), visibility 0s linear 0.16s; }
+.nav-pop::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.nav-menu.open .nav-pop { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.topnav .nav-pop a { gap: 0.7rem; padding: 8px 12px 8px 10px; border-radius: 11px; color: var(--text); font-size: 13px; min-height: 0; }
+.topnav .nav-pop a:hover, .topnav .nav-pop a:focus-visible { background: color-mix(in srgb, var(--nav-c, var(--text)) 10%, transparent); }
+.nav-pop .nav-ico, .nav-pop .nav-ico-svg { width: 30px; height: 30px; border-radius: 9px; }
+.nav-pop .nav-ico { background: color-mix(in srgb, var(--nav-c) 14%, transparent); -webkit-mask: none; mask: none; position: relative; }
+.nav-pop .nav-ico::after { content: ""; position: absolute; inset: 8px; background: var(--nav-c); -webkit-mask: var(--nav-m) center / contain no-repeat; mask: var(--nav-m) center / contain no-repeat; }
+.nav-pop .nav-ico-svg { padding: 7px; color: var(--text-2); background: color-mix(in srgb, var(--text) 7%, transparent); }
+.topnav .nav-pop .nav-ico { display: block; }
+.nav-pop-text { display: grid; line-height: 1.3; }
+.nav-pop-text b { font-weight: 600; letter-spacing: -0.005em; }
+.nav-pop-text small { color: var(--text-dim); font-size: 11.5px; font-weight: 400; }
+body[data-page="projects"] .topnav .nav-pop .nav-proj, body[data-page="video"] .topnav .nav-pop .nav-video { background: color-mix(in srgb, var(--nav-c) 10%, transparent); box-shadow: none; color: var(--text); }
+.topnav .nav-sep { display: block; }
+@media (max-width: 560px) {
+  .nav-menu-btn { padding: 6px 7px 6px 9px; font-size: 12px; min-height: 36px; gap: 0.3rem; }
+  .nav-pop { right: -44px; transform-origin: top center; }
+}
+@media (prefers-reduced-motion: reduce) { .nav-pop, .nav-caret { transition: none; } }
