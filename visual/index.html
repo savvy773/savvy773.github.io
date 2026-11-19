@@ -69,11 +69,26 @@
     <section class="page-section" id="video">
       <div class="section-head">
         <h1 class="page-title">비주얼</h1>
-        <nav class="vjump" aria-label="분류"><a href="#v-video">영상 <b>2</b></a><a href="#v-web">WEB <b>4</b></a><a href="#v-3d">3D <b>2</b></a></nav>
+        <nav class="vjump" aria-label="분류"><a href="#v-video">영상 <b>3</b></a><a href="#v-web">WEB <b>4</b></a><a href="#v-3d">3D <b>2</b></a></nav>
       </div>
 
       <h2 class="vsec" id="v-video">영상 <span>코드와 3D로 만든 영상</span></h2>
       <div class="vgrid">
+        <article class="vcard glass">
+          <div class="vcard-media player">
+            <video data-player playsinline preload="none" width="1280" height="720" poster="/assets/video/prism-mv-poster.jpg" aria-label="PRISM 뮤직비디오">
+              <source src="https://media.juns.win/music/prism/a/prism-a-web-720p.mp4" type="video/mp4">
+            </video>
+            <span class="player-hit" aria-hidden="true"></span><button type="button" class="player-play" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><span class="vcard-dur">3:00</span>
+          </div>
+          <div class="vcard-body">
+            <span class="entry-kicker">코드로 만든 뮤직비디오 · Rust + GPU</span>
+            <h2 class="vcard-title">PRISM 뮤직비디오</h2>
+            <p class="vcard-desc">모래와 빛 알갱이 180만 개를 Rust와 wgpu로 GPU에서 직접 그린 3분 뮤직비디오. 가사 시간에 맞춰 장면과 자막이 바뀌고, 1080p 60프레임 전곡을 80초에 렌더링합니다.</p>
+            <div class="vcard-tags"><span>Rust</span><span>wgpu · WGSL</span><span>FFmpeg NVENC</span></div>
+          </div>
+        </article>
+
         <article class="vcard glass">
           <div class="vcard-media player">
             <video id="filmVideo" data-player playsinline preload="none" width="1920" height="1080" poster="/assets/video/prism-intro-ko-poster.jpg" aria-label="3분 만에 보는 PRISM 소개 영상">
