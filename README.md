@@ -45,7 +45,7 @@ PRISM Workspace + ERP를 1인 개발로 처음부터 설계·React/TypeScript �
 | **홈 `/`** | 소개·경력 요약(기술 칩), PRISM ERP 카드, 개인 프로젝트 3개, 영상 카드 |
 | **개인 프로젝트 `/projects/`** | 공개 프로젝트 6개(ai-analysis, ubuntu-scr-saver, web-ai-usage, app-yt-subs, dpi-bye, stt-whisper), 분야별 필터, 업무 도구와 기록 5개 |
 | **PRISM ERP `/projects/prism/`** | 1인 구축 사례: 데이터 흐름, 실제 화면 쇼케이스(수치 가림), 완성 기능·설계 포인트·기술 스택 |
-| **비주얼 `/visual/`** | 영상 2 · WEB 캐릭터 시트 4 · 3D 모델 2를 작은 카드로(옛 `/video/`는 `_redirects`로 이동). 3D는 `assets/3d/*.glb`를 three.js(jsdelivr, import map)로 누를 때만 불러옴. 영상 파일은 R2 `juns-media`(media.juns.win)에서 제공 |
+| **비주얼 `/visual/`** | 영상 3 · WEB 캐릭터 시트 4 · 3D 모델 2를 작은 카드로(옛 `/video/`는 `_redirects`로 이동). 3D는 `assets/3d/*.glb`를 three.js(jsdelivr, import map)로 누를 때만 불러옴. 영상 파일은 R2 `juns-media`(media.juns.win)에서 제공 |
 | **이력서** | 모달로 바로 보는 이력서 (`resume/resume.html`), 사이트 테마를 따라감 |
 
 ## Structure
