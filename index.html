@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=optional">
 <script type="speculationrules">{"prefetch":[{"urls":["/","/projects/","/projects/prism/"],"eagerness":"eager"}],"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/resume/*"}},{"not":{"href_matches":"/journey/*"}},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
-<link rel="stylesheet" href="/css/site.css?v=7856fc16a5a8">
+<link rel="stylesheet" href="/css/site.css?v=52844bf19c6d">
 <!-- /shared:head -->
 </head>
 <body data-page="home">
@@ -58,6 +58,7 @@
           <div class="nav-pop" id="navPersonal">
             <a class="nav-proj" data-nav="projects" href="/projects/"><span class="nav-ico" aria-hidden="true"></span><span class="nav-pop-text"><b>Projects</b><small>오픈소스 도구와 업무 기록</small></span></a>
             <a class="nav-video" data-nav="video" href="/visual/"><span class="nav-ico" aria-hidden="true"></span><span class="nav-pop-text"><b>Visual</b><small>영상 · WEB · 3D</small></span></a>
+            <a class="nav-arcade" href="https://game.juns.win" target="_blank" rel="noopener noreferrer"><span class="nav-ico" aria-hidden="true"></span><span class="nav-pop-text"><b>Game <span aria-hidden="true">↗</span></b><small>오락실 · 4종 웹 게임</small></span></a>
             <a class="nav-pop-gh" href="https://www.linkedin.com/in/juns-dev/" target="_blank" rel="noopener noreferrer"><svg class="nav-ico-svg" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-linkedin"/></svg><span class="nav-pop-text"><b>LinkedIn <span aria-hidden="true">↗</span></b><small>경력 · 이력</small></span></a>
             <a class="nav-pop-gh" href="https://github.com/savvy773" target="_blank" rel="noopener noreferrer"><svg class="nav-ico-svg" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-github"/></svg><span class="nav-pop-text"><b>GitHub <span aria-hidden="true">↗</span></b><small>savvy773</small></span></a>
           </div>
@@ -215,27 +216,30 @@
     </section>
 
 
-    <section class="reveal-section" id="video">
+    <section class="reveal-section" id="playground">
       <div class="section-head">
-        <h2>비주얼</h2>
-        <p class="section-sub"><a href="/visual/">영상 · WEB · 3D 모두 보기 →</a></p>
+        <h2>비주얼 &amp; 오락실</h2>
+        <p class="section-sub">영상 · 3D · 웹 게임 사이드 프로젝트</p>
       </div>
-      <div class="entry-grid entry-grid--one">
-        <div class="entry-card glass">
-          <span class="entry-media player">
-            <video data-player playsinline preload="none" width="1920" height="1080" poster="/assets/video/prism-intro-ko-poster.jpg" aria-label="3분 만에 보는 PRISM 소개 영상">
-              <source src="https://media.juns.win/video/prism-intro-ko.mp4" type="video/mp4">
-            </video>
-            <span class="player-hit" aria-hidden="true"></span><button type="button" class="player-play" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-          </span>
-          <span class="entry-body">
-            <span class="entry-kicker">코드로 만든 영상 · 3분 33초</span>
-            <strong class="entry-title">3분 만에 보는 PRISM</strong>
-            <span class="entry-desc">Remotion(React)으로 장면·캐릭터·자막을 코드로 만들고 Gemini TTS로 내레이션을 입혔습니다. Blender로 만든 3D 캐릭터 영상, 캐릭터 시트(WEB)와 3D 모델도 함께 있습니다.</span>
-            <span class="entry-facts"><span><b>Remotion</b> React·TS</span><span><b>Gemini</b> TTS</span><span><b>자막·챕터</b> 자동</span></span>
-            <a class="entry-go" href="/visual/">비주얼 페이지로 →</a>
-          </span>
-        </div>
+      <div class="mini-showcase-grid">
+        <a class="mini-showcase-card glass" href="/visual/">
+          <img class="mini-showcase-thumb" src="/assets/video/prism-intro-ko-poster.jpg" alt="3분 만에 보는 PRISM 소개 영상" loading="lazy" decoding="async">
+          <div class="mini-showcase-body">
+            <span class="mini-showcase-kicker">비주얼 · 영상 · 3D</span>
+            <strong class="mini-showcase-title">3분 만에 보는 PRISM</strong>
+            <p class="mini-showcase-desc">Remotion 코드 영상, Gemini TTS 내레이션, Blender 3D 캐릭터와 웹 모델.</p>
+            <span class="mini-showcase-go">비주얼 페이지로 →</span>
+          </div>
+        </a>
+        <a class="mini-showcase-card glass" href="https://game.juns.win" target="_blank" rel="noopener noreferrer">
+          <img class="mini-showcase-thumb" src="/assets/thumbs/game-arcade.jpg" alt="JUNS PLAY 오락실 웹 게임" loading="lazy" decoding="async">
+          <div class="mini-showcase-body">
+            <span class="mini-showcase-kicker kicker-arcade">오락실 · game.juns.win</span>
+            <strong class="mini-showcase-title">JUNS PLAY 오락실</strong>
+            <p class="mini-showcase-desc">클레이 사격 · 너구리 · 네온 블록 · 비행기 슈팅 4종과 Cloudflare D1 실시간 공유 랭킹.</p>
+            <span class="mini-showcase-go">오락실 바로가기 ↗</span>
+          </div>
+        </a>
       </div>
     </section>
 
