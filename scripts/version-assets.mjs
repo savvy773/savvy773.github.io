@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
-const pages = ['index.html', 'projects/index.html', 'projects/prism/index.html', 'visual/index.html'];
+const pages = ['index.html', 'projects/index.html', 'projects/prism/index.html', 'visual/index.html', 'work/index.html'];
 const assets = ['css/site.css', 'js/app.js', 'js/model-viewer.js'];
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 
