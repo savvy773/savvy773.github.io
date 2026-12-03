@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=optional">
 <script type="speculationrules">{"prefetch":[{"urls":["/","/projects/","/projects/prism/"],"eagerness":"eager"}],"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/resume/*"}},{"not":{"href_matches":"/journey/*"}},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
-<link rel="stylesheet" href="/css/site.css?v=5dbfd2810e36">
+<link rel="stylesheet" href="/css/site.css?v=ef0acd1df404">
 <!-- /shared:head -->
 </head>
 <body data-page="home">
@@ -117,56 +117,62 @@
     <section class="reveal-section" id="can">
       <div class="section-head">
         <h2>할 수 있는 일</h2>
-        <p class="section-sub">모두 실제로 만들어 운영한 것</p>
+        <p class="section-sub"><a href="/work/">자세히 보기 →</a></p>
       </div>
       <div class="cap-grid">
-        <div class="cap-card glass">
+        <a class="cap-card glass" href="/work/#agent">
           <span class="cap-kicker">01</span>
           <strong class="cap-title">AI 에이전트 활용</strong>
-          <span class="cap-desc">여러 코딩 에이전트를 작업별로 나눠 병렬로 돌리고, 점검 규칙과 화면 검증을 통과한 변경만 배포합니다. Claude API로 상담 요약, 품목 매칭 추천, 영상 대본 생성도 실무에 붙였습니다.</span>
-          <span class="cap-fact">운영 배포 1,900회+</span>
-        </div>
-        <div class="cap-card glass">
+          <span class="cap-desc">여러 코딩 에이전트를 작업별로 나눠 병렬로 돌리고, 점검 규칙과 화면 검증을 통과한 변경만 배포합니다. Claude API 기능도 실무에 붙였습니다.</span>
+          <span class="cap-fact">운영 배포 1,900회+ →</span>
+        </a>
+        <a class="cap-card glass" href="/work/#automation">
           <span class="cap-kicker">02</span>
           <strong class="cap-title">업무 자동화</strong>
-          <span class="cap-desc">쇼핑몰, 결제, 회계에 흩어진 데이터를 자동으로 모아 검증하고 보고서로 만듭니다. 한화에너지에서는 발전소 데이터 작업을 도구 하나로 묶었습니다.</span>
-          <span class="cap-fact">1주 걸리던 일을 1일로</span>
-        </div>
-        <a class="cap-card glass" href="/projects/prism/">
+          <span class="cap-desc">사람이 손으로 옮기고 맞춰 보던 일을 도구로 바꿉니다. 한화에너지에서는 발전소 데이터 작업을 도구 하나로 묶었습니다.</span>
+          <span class="cap-fact">1주 걸리던 일을 1일로 →</span>
+        </a>
+        <a class="cap-card glass" href="/work/#data">
           <span class="cap-kicker">03</span>
+          <strong class="cap-title">데이터 연동 · 대시보드</strong>
+          <span class="cap-desc">태양광 발전소 운영(O&amp;M) 데이터를 연동하고 대시보드로 보여 줬습니다. 빠진 데이터를 되살리는 일까지 자동으로 처리합니다.</span>
+          <span class="cap-fact">태양광 O&amp;M · 시계열 데이터 →</span>
+        </a>
+        <a class="cap-card glass" href="/work/#erp">
+          <span class="cap-kicker">04</span>
           <strong class="cap-title">ERP 구축</strong>
-          <span class="cap-desc">매출, 정산, 구매 결재, 재고, CS, 직원 관리와 협업 공간까지. 데이터 모델부터 화면, API, 배포, 운영을 혼자 했습니다.</span>
+          <span class="cap-desc">매출, 정산, 구매, 재고, 인사와 협업 공간까지. 데이터 모델부터 화면, API, 배포, 운영을 혼자 했습니다.</span>
           <span class="cap-fact">1인 구축 · 49개 화면 →</span>
         </a>
-        <a class="cap-card glass" href="https://page.prismlight.win/marketing/" target="_blank" rel="noopener noreferrer">
-          <span class="cap-kicker">04</span>
+        <a class="cap-card glass" href="/work/#marketing">
+          <span class="cap-kicker">05</span>
           <strong class="cap-title">상품 디자인 · 마케팅</strong>
           <span class="cap-desc">캐릭터 4종과 상품 시트, 후보 디자인을 모아 사내에서 공감으로 고르는 시안 갤러리를 만들었습니다.</span>
-          <span class="cap-fact">PRISM 마케팅 페이지 ↗</span>
+          <span class="cap-fact">캐릭터 4종 · 공개 페이지 →</span>
         </a>
-        <div class="cap-card glass">
-          <span class="cap-kicker">05</span>
+        <a class="cap-card glass" href="/work/#virtual">
+          <span class="cap-kicker">06</span>
           <strong class="cap-title">가상 환경</strong>
           <span class="cap-desc">브라우저에서 걸어 다니는 3D 쇼룸을 만들었습니다. 가구와 조명을 방에 놓고 직접 둘러보며 체험합니다.</span>
-          <span class="cap-fact">three.js · WebGPU</span>
-        </div>
-        <div class="cap-card glass">
-          <span class="cap-kicker">06</span>
-          <strong class="cap-title">시뮬레이션</strong>
-          <span class="cap-desc">물리 엔진으로 사용 상황을 재현하고, 그 힘으로 구조 강도를 계산해 설계안을 비교합니다. 한화오션과 협업한 크레인 충돌 시뮬레이션에도 참여했습니다.</span>
-          <span class="cap-fact">MuJoCo · FEM</span>
-        </div>
-        <a class="cap-card glass" href="/visual/#v-3d">
+          <span class="cap-fact">three.js · WebGPU →</span>
+        </a>
+        <a class="cap-card glass" href="/work/#simulation">
           <span class="cap-kicker">07</span>
+          <strong class="cap-title">시뮬레이션</strong>
+          <span class="cap-desc">물리 엔진으로 사용 상황을 재현하고, 그 힘으로 구조 강도를 계산해 설계안을 비교합니다. 크레인 충돌 시뮬레이션에도 참여했습니다.</span>
+          <span class="cap-fact">MuJoCo · FEM →</span>
+        </a>
+        <a class="cap-card glass" href="/work/#design3d">
+          <span class="cap-kicker">08</span>
           <strong class="cap-title">제품 3D 설계</strong>
           <span class="cap-desc">Blender 모델을 코드로 만들어 웹에 올립니다. 마우스로 돌리고, 부품을 펼치고, 내부까지 봅니다.</span>
-          <span class="cap-fact">3D 모델 보기 →</span>
+          <span class="cap-fact">Blender · glTF →</span>
         </a>
-        <a class="cap-card glass" href="/visual/">
-          <span class="cap-kicker">08</span>
+        <a class="cap-card glass" href="/work/#video">
+          <span class="cap-kicker">09</span>
           <strong class="cap-title">영상 제작</strong>
           <span class="cap-desc">코드로 만든 소개 영상, 3D 캐릭터 영상, 직접 만든 Rust + WGSL GPU 렌더러로 뽑은 뮤직비디오.</span>
-          <span class="cap-fact">영상 보기 →</span>
+          <span class="cap-fact">코드로 만드는 영상 →</span>
         </a>
       </div>
     </section>
