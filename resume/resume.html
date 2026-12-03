@@ -69,7 +69,7 @@
   .links a:hover { background: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
   .links svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
   .resume-body { padding: 26px 36px 34px; }
-  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 18px; }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 18px; }
   .fact { display: grid; gap: 2px; padding: 13px 16px; border: 1px solid var(--border); border-radius: var(--r); background: linear-gradient(180deg, var(--sheet), color-mix(in srgb, var(--surface) 55%, var(--sheet))); }
   .fact b { font-size: 1.22rem; font-weight: 700; letter-spacing: -.03em; line-height: 1.25; color: var(--accent); font-variant-numeric: tabular-nums; }
   .fact span { font-size: .78rem; color: var(--text-dim); word-break: keep-all; }
@@ -202,12 +202,13 @@
 
     <div class="resume-body">
       <div class="facts" aria-label="핵심 요약">
+        <div class="fact"><b>2022~</b><span>생성형 AI 활용·학습</span></div>
         <div class="fact"><b>10년+</b><span>영업관리·고객지원 경력</span></div>
         <div class="fact"><b>1주 → 1일</b><span>업무 자동화로 단축</span></div>
         <div class="fact"><b>1인 구축</b><span>Workspace + ERP, 기획부터 운영</span></div>
       </div>
       <p class="summary">
-        영업관리 및 고객지원 분야에서 10년 넘게 경력을 쌓은 뒤, 한화에너지에서 AI 엔지니어로 직무를 전환했습니다.
+        영업관리 및 고객지원 분야에서 10년 넘게 경력을 쌓은 뒤, 한화에너지에서 AI 엔지니어로 직무를 전환했습니다. 생성형 AI는 2022년 초기부터 꾸준히 쓰고 배워 왔습니다.
         한화에너지에서는 태양광 발전소 모니터링 시스템과 업무 자동화를 개발해, 약 1주일 걸리던 업무를 1일로 단축했습니다.
         현재는 PRISM에서 사내 통합 플랫폼(Workspace + ERP)을 기획·설계·개발·배포까지 단독으로 구축해 운영하고 있으며, Claude API 기반 AI 기능(상담 요약, 품목 매칭 추천, 대본 생성)을 실무에 적용했습니다.
         React·TypeScript 프론트엔드와 Python(FastAPI)·PostgreSQL 백엔드를 중심으로, Rust·WGSL GPU 렌더링까지 직접 다룹니다.
