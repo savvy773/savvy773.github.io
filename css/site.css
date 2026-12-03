@@ -1970,3 +1970,9 @@ a.cap-card:hover { border-color: var(--accent); box-shadow: 0 8px 22px rgba(0, 0
 .work-links { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; }
 .work-links a { font-size: 0.8rem; font-weight: 600; color: var(--accent); text-decoration: none; }
 @media (max-width: 760px) { .work-body { grid-template-columns: 1fr; gap: 1rem; } .work-item { padding: 1.05rem 1rem 1.1rem; } }
+
+/* Visual: full-width link card (showroom) */
+.vcard--wide { grid-column: 1 / -1; }
+.vcard--wide .vcard-media img { width: 100%; height: auto; aspect-ratio: 20 / 9; object-fit: cover; }
+.vsec a { color: var(--accent); text-decoration: none; font-weight: 600; }
+@media (min-width: 900px) { .vcard--wide { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; } }

@@ -5,15 +5,15 @@
 <script>if(location.hostname==='savvy773.github.io')location.replace('https://juns.win'+location.pathname+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>비주얼 — Juns</title>
-<meta name="description" content="코드로 만든 영상(Remotion PRISM 소개·Blender 3D 캐릭터), HTML로 만든 캐릭터 시트, 마우스로 돌려 보는 Blender 3D 캐릭터 모델.">
+<meta name="description" content="브라우저에서 걸어 다니는 3D 쇼룸, 부품이 펼쳐지는 드론 조립 영상, Rust GPU 렌더러로 만든 뮤직비디오, 코드로 만든 PRISM 소개 영상.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://juns.win/visual/">
 <meta property="og:title" content="비주얼 — Juns">
-<meta property="og:description" content="코드로 만든 영상(Remotion PRISM 소개·Blender 3D 캐릭터), HTML로 만든 캐릭터 시트, 마우스로 돌려 보는 Blender 3D 캐릭터 모델.">
+<meta property="og:description" content="브라우저에서 걸어 다니는 3D 쇼룸, 부품이 펼쳐지는 드론 조립 영상, Rust GPU 렌더러로 만든 뮤직비디오, 코드로 만든 PRISM 소개 영상.">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="비주얼 — Juns">
-<meta name="twitter:description" content="코드로 만든 영상(Remotion PRISM 소개·Blender 3D 캐릭터), HTML로 만든 캐릭터 시트, 마우스로 돌려 보는 Blender 3D 캐릭터 모델.">
+<meta name="twitter:description" content="브라우저에서 걸어 다니는 3D 쇼룸, 부품이 펼쳐지는 드론 조립 영상, Rust GPU 렌더러로 만든 뮤직비디오, 코드로 만든 PRISM 소개 영상.">
 <link rel="canonical" href="https://juns.win/visual/">
 <!-- shared:head -->
 <meta name="color-scheme" content="light dark">
@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=optional">
 <script type="speculationrules">{"prefetch":[{"urls":["/","/projects/","/projects/prism/"],"eagerness":"eager"}],"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/resume/*"}},{"not":{"href_matches":"/journey/*"}},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
-<link rel="stylesheet" href="/css/site.css?v=ef0acd1df404">
+<link rel="stylesheet" href="/css/site.css?v=3bb04fdd6d97">
 <!-- /shared:head -->
 </head>
 <body data-page="video">
@@ -56,7 +56,7 @@
           <button type="button" class="nav-menu-btn nav-personal" aria-expanded="false" aria-controls="navPersonal"><span class="nav-ico" aria-hidden="true"></span>Personal<svg class="nav-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button>
           <div class="nav-pop" id="navPersonal">
             <a class="nav-proj" data-nav="projects" href="/projects/"><span class="nav-ico" aria-hidden="true"></span><span class="nav-pop-text"><b>Projects</b><small>오픈소스 도구와 업무 기록</small></span></a>
-            <a class="nav-video" data-nav="video" href="/visual/"><span class="nav-ico" aria-hidden="true"></span><span class="nav-pop-text"><b>Visual</b><small>영상 · WEB · 3D</small></span></a>
+            <a class="nav-video" data-nav="video" href="/visual/"><span class="nav-ico" aria-hidden="true"></span><span class="nav-pop-text"><b>Visual</b><small>쇼룸 · 영상</small></span></a>
             <a class="nav-pop-gh" href="https://www.linkedin.com/in/juns-dev/" target="_blank" rel="noopener noreferrer"><svg class="nav-ico-svg" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-linkedin"/></svg><span class="nav-pop-text"><b>LinkedIn <span aria-hidden="true">↗</span></b><small>경력 · 이력</small></span></a>
             <a class="nav-pop-gh" href="https://github.com/savvy773" target="_blank" rel="noopener noreferrer"><svg class="nav-ico-svg" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-github"/></svg><span class="nav-pop-text"><b>GitHub <span aria-hidden="true">↗</span></b><small>savvy773</small></span></a>
           </div>
@@ -73,11 +73,54 @@
     <section class="page-section" id="video">
       <div class="section-head">
         <h1 class="page-title">비주얼</h1>
-        <nav class="vjump" aria-label="분류"><a href="#v-video">영상 <b>3</b></a><a href="#v-web">WEB <b>4</b></a><a href="#v-3d">3D <b>2</b></a></nav>
+        <nav class="vjump" aria-label="분류"><a href="#v-space">가상 환경 <b>1</b></a><a href="#v-video">영상 <b>4</b></a></nav>
       </div>
 
-      <h2 class="vsec" id="v-video">영상 <span>코드와 3D로 만든 영상</span></h2>
+      <h2 class="vsec" id="v-space">가상 환경 <span>브라우저에서 걸어 다니는 3D 공간 · 누르면 새 탭</span></h2>
       <div class="vgrid">
+        <a class="vcard vcard--link vcard--wide glass" href="https://page.prismlight.win/showroom/" target="_blank" rel="noopener noreferrer">
+          <span class="vcard-media"><img src="/assets/visual/showroom.webp" width="960" height="432" alt="3D 쇼룸 화면" decoding="async"></span>
+          <span class="vcard-body">
+            <span class="entry-kicker">3D 쇼룸 · 가상 공간</span>
+            <strong class="vcard-title">걸어 다니는 쇼룸</strong>
+            <span class="vcard-desc">60평 집을 직접 걸으며 가구 조명을 켜고 끄고, 낮과 밤을 바꿔 봅니다. 설치 없이 PC의 Chrome · Edge에서 바로 열립니다.</span>
+            <span class="vcard-tags"><span>three.js</span><span>WebGPU</span><span>새 탭 ↗</span></span>
+          </span>
+        </a>
+      </div>
+
+      <h2 class="vsec" id="v-video">영상 <span>3D 모델과 코드로 만든 영상 · <a href="https://page.prismlight.win/marketing/" target="_blank" rel="noopener noreferrer">전체 보기 ↗</a></span></h2>
+      <div class="vgrid">
+        <article class="vcard glass">
+          <div class="vcard-media player">
+            <video data-player playsinline preload="none" width="1280" height="720" poster="/assets/visual/drone-assembly.webp" aria-label="드론 조립">
+              <source src="https://media.prismlight.win/claymore-drone-assembly.mp4" type="video/mp4">
+            </video>
+            <span class="player-hit" aria-hidden="true"></span><button type="button" class="player-play" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><span class="vcard-dur">0:34</span>
+          </div>
+          <div class="vcard-body">
+            <span class="entry-kicker">제품 컨셉 영상 · 3D</span>
+            <h2 class="vcard-title">드론 조립</h2>
+            <p class="vcard-desc">부품이 펼쳐졌다가 하나로 합쳐지는 근미래 컨셉 드론. 3D 모델에서 바로 렌더링했습니다.</p>
+            <div class="vcard-tags"><span>Blender</span><span>3D 모델</span><span>분해·조립</span></div>
+          </div>
+        </article>
+
+        <article class="vcard glass">
+          <div class="vcard-media player">
+            <video data-player playsinline preload="none" width="1280" height="720" poster="/assets/visual/drone-film.webp" aria-label="드론 기능">
+              <source src="https://media.prismlight.win/claymore-drone-film.mp4" type="video/mp4">
+            </video>
+            <span class="player-hit" aria-hidden="true"></span><button type="button" class="player-play" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><span class="vcard-dur">1:05</span>
+          </div>
+          <div class="vcard-body">
+            <span class="entry-kicker">제품 컨셉 영상 · 3D</span>
+            <h2 class="vcard-title">드론 기능</h2>
+            <p class="vcard-desc">수직 이륙, 비 막기, 밤길 비추기까지 사용 장면을 보여 주는 근미래 컨셉 영상.</p>
+            <div class="vcard-tags"><span>Blender</span><span>3D 모델</span><span>사용 장면</span></div>
+          </div>
+        </article>
+
         <article class="vcard glass">
           <div class="vcard-media player">
             <video data-player playsinline preload="none" width="1280" height="720" poster="/assets/video/prism-mv-poster.jpg" aria-label="PRISM 뮤직비디오">
@@ -120,92 +163,6 @@
               </div>
             </details>
             <div class="vcard-tags"><span>Remotion</span><span>Gemini TTS</span><span>자막·챕터 자동</span></div>
-          </div>
-        </article>
-
-        <article class="vcard glass">
-          <div class="vcard-media player">
-            <video data-player playsinline preload="none" width="1280" height="720" poster="/assets/video/winter-camp-poster.jpg" aria-label="3D 캐릭터 애니메이션: 겨울 캠핑">
-              <source src="https://media.juns.win/video/winter-camp.mp4" type="video/mp4">
-            </video>
-            <span class="player-hit" aria-hidden="true"></span><button type="button" class="player-play" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button><span class="vcard-dur">1:20</span>
-          </div>
-          <div class="vcard-body">
-            <span class="entry-kicker">3D 캐릭터 애니메이션 · 브랜드 홍보</span>
-            <h2 class="vcard-title">겨울 캠핑</h2>
-            <p class="vcard-desc">브랜드 캐릭터 크레모·프리미가 눈 내린 캠핑장에서 텐트를 지키고 불을 밝히며, 얼음낚시와 요리를 하는 80초 홍보 영상입니다.</p>
-            <div class="vcard-tags"><span>Blender</span><span>3D 캐릭터</span><span>1280×720</span></div>
-          </div>
-        </article>
-
-
-
-      </div>
-
-      <h2 class="vsec" id="v-web">WEB <span>HTML·CSS·SVG로 그린 캐릭터 시트 · 누르면 새 탭</span></h2>
-      <div class="vgrid">
-        <a class="vcard vcard--link glass" href="https://page.prismlight.win/characters/pet/" target="_blank" rel="noopener noreferrer">
-          <span class="vcard-media"><img src="/assets/visual/sheet-primi-pet.webp" width="640" height="360" alt="프리묘 캐릭터 시트 미리보기" loading="lazy" decoding="async"></span>
-          <span class="vcard-body">
-            <span class="entry-kicker">캐릭터 시트</span>
-            <strong class="vcard-title">프리묘 · 대표 캐릭터</strong>
-            <span class="vcard-desc">사이버 애완 고양이. 표정·포즈·컬러 팔레트를 한 장에 정리했습니다.</span>
-            <span class="vcard-tags"><span>HTML</span><span>SVG</span><span>새 탭 ↗</span></span>
-          </span>
-        </a>
-        <a class="vcard vcard--link glass" href="https://page.prismlight.win/characters/pup/" target="_blank" rel="noopener noreferrer">
-          <span class="vcard-media"><img src="/assets/visual/sheet-primi-pup.webp" width="640" height="360" alt="프리멍 캐릭터 시트 미리보기" loading="lazy" decoding="async"></span>
-          <span class="vcard-body">
-            <span class="entry-kicker">캐릭터 시트</span>
-            <strong class="vcard-title">프리멍 · 강아지형</strong>
-            <span class="vcard-desc">프리묘의 동생, 사이버 강아지 캐릭터 시트입니다.</span>
-            <span class="vcard-tags"><span>HTML</span><span>SVG</span><span>새 탭 ↗</span></span>
-          </span>
-        </a>
-        <a class="vcard vcard--link glass" href="https://page.prismlight.win/characters/idol/" target="_blank" rel="noopener noreferrer">
-          <span class="vcard-media"><img src="/assets/visual/sheet-primi-idol.webp" width="640" height="360" alt="프리미 캐릭터 시트 미리보기" loading="lazy" decoding="async"></span>
-          <span class="vcard-body">
-            <span class="entry-kicker">캐릭터 시트</span>
-            <strong class="vcard-title">프리미 · 사람형</strong>
-            <span class="vcard-desc">영상을 설명하는 사이버 아이돌 캐릭터 시트입니다.</span>
-            <span class="vcard-tags"><span>HTML</span><span>SVG</span><span>새 탭 ↗</span></span>
-          </span>
-        </a>
-        <a class="vcard vcard--link glass" href="https://page.prismlight.win/characters/cremo/" target="_blank" rel="noopener noreferrer">
-          <span class="vcard-media"><img src="/assets/visual/sheet-cremo.webp" width="640" height="360" alt="크레모 캐릭터 시트 미리보기" loading="lazy" decoding="async"></span>
-          <span class="vcard-body">
-            <span class="entry-kicker">캐릭터 시트</span>
-            <strong class="vcard-title">크레모 · 캠핑 기사</strong>
-            <span class="vcard-desc">캠핑 브랜드 캐릭터. 프로필·표정 3종·컬러 팔레트를 담았습니다.</span>
-            <span class="vcard-tags"><span>HTML</span><span>SVG</span><span>새 탭 ↗</span></span>
-          </span>
-        </a>
-      </div>
-
-      <h2 class="vsec" id="v-3d">3D <span>Blender 모델 · 끌어서 돌리기, 휠로 확대</span></h2>
-      <div class="vgrid">
-        <article class="vcard glass">
-          <div class="vcard-media m3d" data-model="/assets/3d/prism-buddy.glb" data-title="프리묘 3D">
-            <img src="/assets/visual/model-prism-buddy.webp" width="720" height="720" alt="프리묘 3D 렌더 이미지" loading="lazy" decoding="async">
-            <button type="button" class="m3d-go">3D로 돌려 보기 <small>1.1MB</small></button>
-          </div>
-          <div class="vcard-body">
-            <span class="entry-kicker">3D 모델 · 캐릭터</span>
-            <h2 class="vcard-title">프리묘 3D</h2>
-            <p class="vcard-desc">PRISM 대표 캐릭터를 Blender로 모델링했습니다. 버튼을 누르면 브라우저에서 바로 돌려 볼 수 있습니다.</p>
-            <div class="vcard-tags"><span>Blender</span><span>glTF</span><span>three.js 뷰어</span></div>
-          </div>
-        </article>
-        <article class="vcard glass">
-          <div class="vcard-media m3d" data-model="/assets/3d/cremo.glb" data-title="크레모 3D">
-            <img src="/assets/visual/model-cremo.webp" width="720" height="720" alt="크레모 3D 렌더 이미지" loading="lazy" decoding="async">
-            <button type="button" class="m3d-go">3D로 돌려 보기 <small>5.1MB</small></button>
-          </div>
-          <div class="vcard-body">
-            <span class="entry-kicker">3D 모델 · 캐릭터</span>
-            <h2 class="vcard-title">크레모 3D</h2>
-            <p class="vcard-desc">캠핑 기사 캐릭터의 대검·헤드랜턴까지 Blender로 모델링한 glTF 모델입니다.</p>
-            <div class="vcard-tags"><span>Blender</span><span>glTF</span><span>three.js 뷰어</span></div>
           </div>
         </article>
       </div>
