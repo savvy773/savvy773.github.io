@@ -1837,6 +1837,9 @@ body[data-page="projects"] .nav-personal, body[data-page="video"] .nav-personal 
 .nav-pop .nav-ico { background: color-mix(in srgb, var(--nav-c) 14%, transparent); -webkit-mask: none; mask: none; position: relative; }
 .nav-pop .nav-ico::after { content: ""; position: absolute; inset: 8px; background: var(--nav-c); -webkit-mask: var(--nav-m) center / contain no-repeat; mask: var(--nav-m) center / contain no-repeat; }
 .nav-pop .nav-ico-svg { padding: 7px; color: var(--text-2); background: color-mix(in srgb, var(--text) 7%, transparent); }
+.nav-pop-yt { --nav-c: #d93025; }
+:root[data-theme="dark"] .nav-pop-yt { --nav-c: #f87171; }
+.nav-pop .nav-pop-yt .nav-ico-svg { color: var(--nav-c); background: color-mix(in srgb, var(--nav-c) 14%, transparent); }
 .topnav .nav-pop .nav-ico { display: block; }
 .nav-pop-text { display: grid; line-height: 1.3; }
 .nav-pop-text b { font-weight: 600; letter-spacing: -0.005em; }
