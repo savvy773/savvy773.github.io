@@ -63,7 +63,7 @@ PRISM Workspace + ERP를 1인 개발로 처음부터 설계·React/TypeScript �
 ├── journey/                   # 업무 기록 HTML 문서
 ├── resume/resume.html         # 이력서
 ├── _headers                   # Cloudflare 캐시 규칙
-├── wrangler.jsonc             # Cloudflare Worker 설정 (juns)
+├── cloudflare.config.ts       # Cloudflare Worker 설정 (juns, cf CLI)
 ├── scripts/version-assets.mjs # 공통 블록 복사 + CSS/JS 버전
 ├── scripts/deploy-cf.sh       # 커밋된 HEAD를 Cloudflare에 배포
 ├── scripts/hooks/post-commit  # main 커밋 시 자동 배포
