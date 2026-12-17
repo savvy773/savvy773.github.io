@@ -6,4 +6,4 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 git -C "$root" archive HEAD | tar -x -C "$tmp"
 cd "$tmp"
-wrangler deploy "$@"
+cf deploy . "$@"

@@ -1,11 +1,11 @@
 .git
 .github
-.wrangler
+.cloudflare
 node_modules
 docs
 scripts
 README.md
 content.md
-wrangler.jsonc
+cloudflare.config.ts
 .assetsignore
 .gitignore
