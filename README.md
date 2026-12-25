@@ -57,7 +57,7 @@ PRISM Workspace + ERP를 1인 개발로 처음부터 설계·React/TypeScript �
 ├── visual/index.html          # 비주얼 (영상 · WEB · 3D)
 ├── css/site.css               # 토큰·라이트/다크·카드·반응형
 ├── js/app.js                  # 모달·테마·페이지 이동·쇼케이스·필터·챕터
-├── assets/thumbs/             # 프로젝트·기록 썸네일 (webp)
+├── assets/thumbs/             # 프로젝트·기록 썸네일 (webp, 큰 화면은 avif)
 ├── assets/shots/              # ERP 화면 (수치 가림, 라이트/다크)
 ├── assets/video/              # 영상 포스터·자막 (영상 파일은 R2)
 ├── journey/                   # 업무 기록 HTML 문서
