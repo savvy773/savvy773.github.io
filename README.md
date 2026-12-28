@@ -14,7 +14,7 @@
 
 <br>
 
-1인으로 만든 사내 ERP, 직접 쓰려고 만든 오픈소스 도구, 코드로 만든 영상을 한곳에 모은 채용용 포트폴리오입니다. 홈에서 요약을 보고, 상단 메뉴의 ERP Solution과 Personal(개인 프로젝트 · 비주얼 · GitHub)에서 자세히 봅니다.
+1인으로 만든 사내 ERP, 직접 만든 도구와 웹 서비스, 영상과 뮤직비디오를 한곳에 모은 채용용 포트폴리오입니다. 홈에서 요약을 보고, 상단 메뉴의 ERP Solution과 Personal(개인 프로젝트 · 비주얼 · GitHub)에서 자세히 봅니다.
 
 ## Live
 
@@ -28,12 +28,12 @@
 
 - 빌드 도구 없는 **HTML / CSS / JS** 5페이지, 공통 머리말·메뉴는 `version-assets.mjs`가 홈에서 복사
 - **PRISM 쇼케이스**: 실제 ERP 화면 7개 + Workspace 협업 화면 4개(수치·이름·댓글 가림, 라이트/다크 각각), 수집 데이터가 한 줄씩 쌓이는 목록
-- **비주얼**: 영상 작은 카드 갤러리 — 코드로 만든 PRISM 소개 영상(챕터), Blender 드론 컨셉 영상 2개
+- **비주얼**: 영상 작은 카드 갤러리 — 코드로 만든 PRISM 소개 영상(챕터), Blender 드론 컨셉 영상 2개, Juns Music 뮤직비디오 6편(유튜브 링크)
 - 뉴트럴 그레이 + 차분한 초록 하나, Pretendard(쓰는 글자만 담은 파일 하나), 폰·PC 설정을 따르는 라이트/다크와 직접 고르는 토글, 브라우저 강제 다크 차단
 - 페이지 이동은 미리 받아 두기(prefetch·prerender)와 짧은 화면 전환, 같은 페이지 안에서는 스크롤 없이 바로 이동
-- 레이아웃 흔들림(CLS) 0: `scripts/check.mjs`가 12개 문서를 PC·다크·넓은 화면·모바일로 열어 오류·흔들림·넘침과 고친 버그를 점검
+- 레이아웃 흔들림(CLS) 0: `scripts/check.mjs`가 11개 문서를 PC·다크·넓은 화면·모바일로 열어 오류·흔들림·넘침과 고친 버그를 점검
 - 보안 헤더(CSP·HSTS·nosniff·frame-ancestors)는 `_headers`, 없는 주소는 `404.html`
-- 정적 파일은 Cloudflare, 영상은 R2(media.juns.win), CSS·JS 1년·이미지·폰트 7일 캐시
+- 정적 파일은 Cloudflare, 영상은 media.prismlight.win, CSS·JS 1년·이미지·폰트 7일 캐시
 
 ## Featured Work
 
@@ -45,9 +45,9 @@ PRISM Workspace + ERP를 1인 개발로 처음부터 설계·React/TypeScript �
 |---|---|
 | **홈 `/`** | 소개와 실제 ERP 화면, 숫자 한 줄, 기술 칩, 할 수 있는 일 3묶음(9개), PRISM 공개 페이지, 경력 |
 | **할 수 있는 일 `/work/`** | 분야 9개의 방법·결과·기술 |
-| **개인 프로젝트 `/projects/`** | 공개 프로젝트 6개(ai-analysis, ubuntu-scr-saver, web-ai-usage, app-yt-subs, dpi-bye, stt-whisper), 분야별 필터, 업무 도구와 기록 5개 |
+| **개인 프로젝트 `/projects/`** | 프로젝트 5개(ai-analysis, JUNS PLAY, Studio, stt-whisper, ubuntu-scr-saver), 분야별 필터, 업무 도구와 기록 4개 |
 | **PRISM ERP `/projects/prism/`** | 1인 구축 사례: 데이터 흐름, 실제 화면 쇼케이스(수치 가림), 완성 기능·설계 포인트·기술 스택 |
-| **비주얼 `/visual/`** | 영상 3개를 작은 카드로(옛 `/video/`는 `_redirects`로 이동). 영상 파일은 R2 `juns-media`(media.juns.win)에서 제공 |
+| **비주얼 `/visual/`** | 영상 3개와 뮤직비디오 6편을 작은 카드로(옛 `/video/`는 `_redirects`로 이동). 영상 파일은 회사 공개 주소(media.prismlight.win), 뮤직비디오는 유튜브로 연결 |
 | **이력서** | 모달로 바로 보는 이력서 (`resume/resume.html`), 사이트 테마를 따라감 |
 
 ## Structure
@@ -65,7 +65,7 @@ PRISM Workspace + ERP를 1인 개발로 처음부터 설계·React/TypeScript �
 ├── assets/shots/              # ERP 화면 (수치·이름 가림, 라이트/다크)
 ├── assets/fonts/              # Pretendard 부분 글꼴
 ├── assets/og.jpg              # 링크 미리보기 그림
-├── assets/video/              # 영상 포스터·자막 (영상 파일은 R2)
+├── assets/visual/             # 영상·뮤직비디오 포스터 (영상 파일은 밖에)
 ├── journey/                   # 업무 기록 HTML 문서
 ├── resume/resume.html         # 이력서
 ├── _headers                   # Cloudflare 캐시·보안 헤더

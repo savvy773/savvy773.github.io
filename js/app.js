@@ -27,7 +27,7 @@
     // counts, bar widths and the overview ring come from the cards on the page, so they never go stale
     const count = (cat) => cards.filter((card) => card.dataset.category === cat).length;
     const total = cards.length || 1;
-    const share = { ai: count('ai') / total, automation: count('automation') / total, utility: count('utility') / total };
+    const share = { ai: count('ai') / total, web: count('web') / total, utility: count('utility') / total };
     projectMap.querySelectorAll('button[data-filter]').forEach((button) => {
       const cat = button.dataset.filter;
       const num = button.querySelector('strong');
@@ -36,7 +36,7 @@
       if (bar) bar.style.setProperty('--share', `${Math.round(share[cat] * 100)}%`);
     });
     projectMap.style.setProperty('--ring-a', `${(share.ai * 100).toFixed(1)}%`);
-    projectMap.style.setProperty('--ring-b', `${((share.ai + share.automation) * 100).toFixed(1)}%`);
+    projectMap.style.setProperty('--ring-b', `${((share.ai + share.web) * 100).toFixed(1)}%`);
     projectMap.addEventListener('click', (event) => {
       const button = event.target.closest('button[data-filter]');
       if (!button) return;
@@ -45,7 +45,7 @@
         item.setAttribute('aria-pressed', String(item === button));
       });
       cards.forEach((card) => { card.hidden = filter !== 'all' && card.dataset.category !== filter; });
-      const label = { all: '전체', ai: 'AI 도구', automation: '업무 자동화', utility: '개발 유틸리티' }[filter];
+      const label = { all: '전체', ai: 'AI 도구', web: '웹 서비스', utility: '개발 유틸리티' }[filter];
       projectResult.textContent = `${label} 프로젝트 ${cards.filter((card) => !card.hidden).length}개`;
     });
   }

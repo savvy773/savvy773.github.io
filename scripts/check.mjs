@@ -32,7 +32,7 @@ const expect = (ok, what) => { if (!ok) problems.push(what); };
 const wait = (page, ms) => page.waitForTimeout(ms);
 
 const pages = ['/', '/work/', '/projects/', '/projects/prism/', '/visual/', '/resume/resume.html', '/404.html',
-  '/journey/juns-review.html', '/journey/hw-ssh-security.html', '/journey/hw-handover-report.html', '/journey/hw-heis-tool-guide.html', '/journey/hw-opc-isl-guide.html'];
+  '/journey/hw-ssh-security.html', '/journey/hw-handover-report.html', '/journey/hw-heis-tool-guide.html', '/journey/hw-opc-isl-guide.html'];
 // The former employer's documents describe methods only (content.md): no server numbers, addresses or login accounts.
 for (const path of pages.filter((p) => p.startsWith('/journey/hw-'))) {
   const told = readFileSync(join(root, path), 'utf8').match(/Node (\d{2,}|\d+ \(\d+\))|\b(10|172|192)\.\d{1,3}\.[\dx]{1,3}\.[\dx]{1,3}\b|ec2-user/);
@@ -102,6 +102,13 @@ const context = await browser.newContext({ viewport: { width: 1085, height: 1270
   });
   expect(both, 'a second video does not pause the first');
 
+  await page.goto(`${base}/projects/`);
+  const badges = await page.evaluate(() => [...document.querySelectorAll('.repo-card')].filter((card) => {
+    const map = document.querySelector(`.project-map [data-filter="${card.dataset.category}"] .map-label`)?.firstChild.textContent.trim();
+    return !['::before', '::after'].some((p) => [card, card.querySelector('.repo-body')].some((el) => getComputedStyle(el, p).content === `"${map}"`));
+  }).map((card) => card.dataset.project));
+  expect(!badges.length, `project badge differs from its group name: ${badges}`);
+
   const missing = await page.goto(`${base}/no-such-page/`);
   expect(missing.status() === 404 && await page.locator('.not-found').count() === 1, 'unknown address has no 404 page');
 
@@ -122,5 +129,5 @@ if (process.argv.includes('--shots') && !problems.length) {
 }
 await browser.close();
 server.close();
-console.log(problems.length ? problems.join('\n') : `OK: ${pages.length} pages × ${views.length} screens, 7 behaviours`);
+console.log(problems.length ? problems.join('\n') : `OK: ${pages.length} pages × ${views.length} screens, 8 behaviours`);
 process.exitCode = problems.length ? 1 : 0;

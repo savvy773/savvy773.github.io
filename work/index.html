@@ -23,9 +23,9 @@
 <meta property="og:image:height" content="630">
 <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'})()</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a7355'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-weight='700' font-size='16' fill='%23ffffff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="/assets/fonts/pretendard.woff2?v=5c3da2c17d44" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/pretendard.woff2?v=3d41fa64c36a" as="font" type="font/woff2" crossorigin>
 <script type="speculationrules">{"prefetch":[{"urls":["/","/projects/","/projects/prism/"],"eagerness":"eager"}],"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/resume/*"}},{"not":{"href_matches":"/journey/*"}},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
-<link rel="stylesheet" href="/css/site.css?v=964e8adfed18">
+<link rel="stylesheet" href="/css/site.css?v=13fd36240f3d">
 <!-- /shared:head -->
 </head>
 <body data-page="work">
@@ -57,8 +57,8 @@
         <div class="nav-menu">
           <button type="button" class="nav-menu-btn nav-personal" aria-expanded="false" aria-controls="navPersonal"><span class="nav-ico" aria-hidden="true"></span>Personal<svg class="nav-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button>
           <div class="nav-pop" id="navPersonal">
-            <a class="nav-proj" data-nav="projects" href="/projects/"><span class="nav-ico" aria-hidden="true"></span><span class="nav-pop-text"><b>Projects</b><small>오픈소스 도구와 업무 기록</small></span></a>
-            <a class="nav-video" data-nav="video" href="/visual/"><span class="nav-ico" aria-hidden="true"></span><span class="nav-pop-text"><b>Visual</b><small>영상</small></span></a>
+            <a class="nav-proj" data-nav="projects" href="/projects/"><span class="nav-ico" aria-hidden="true"></span><span class="nav-pop-text"><b>Projects</b><small>개인 프로젝트와 업무 기록</small></span></a>
+            <a class="nav-video" data-nav="video" href="/visual/"><span class="nav-ico" aria-hidden="true"></span><span class="nav-pop-text"><b>Visual</b><small>영상과 뮤직비디오</small></span></a>
             <a class="nav-pop-yt" href="https://www.youtube.com/@junsmusic77" target="_blank" rel="noopener noreferrer"><svg class="nav-ico-svg" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-youtube"/></svg><span class="nav-pop-text"><b>YouTube <span aria-hidden="true">↗</span></b><small>Juns Music</small></span></a>
             <a class="nav-pop-gh" href="https://www.linkedin.com/in/juns-dev/" target="_blank" rel="noopener noreferrer"><svg class="nav-ico-svg" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-linkedin"/></svg><span class="nav-pop-text"><b>LinkedIn <span aria-hidden="true">↗</span></b><small>경력 · 이력</small></span></a>
             <a class="nav-pop-gh" href="https://github.com/savvy773" target="_blank" rel="noopener noreferrer"><svg class="nav-ico-svg" viewBox="0 0 16 16" aria-hidden="true"><use href="#icon-github"/></svg><span class="nav-pop-text"><b>GitHub <span aria-hidden="true">↗</span></b><small>savvy773</small></span></a>
@@ -105,13 +105,14 @@
           <li>점검 규칙과 화면 자동 검증(PC·태블릿·모바일, 라이트·다크)을 통과한 변경만 배포</li>
           <li>되풀이되는 실수는 규칙과 테스트로 만들어 같은 종류가 다시 나오지 않게 함</li>
           <li>Claude API로 문서·상담 요약(개인정보는 가린 뒤 전송), 품목 매칭 추천, 영상 대본 생성을 운영 중</li>
+          <li>PRISM 펫: 평소 말로 물으면 권한 안에서 문서와 숫자를 찾아 답하고, 그래프와 Excel까지 만드는 AI 도우미</li>
           <li>MCP 서버 개발: AI 도구가 운영 데이터를 직접 조회, 계정 권한으로 접근 범위를 통제하고 민감 정보는 숨김</li>
         </ul>
         <div class="work-side">
           <dl class="work-facts">
             <div><dt>GitHub 커밋</dt><dd>4,900+</dd></div>
             <div><dt>운영 배포</dt><dd>1,900회+</dd></div>
-            <div><dt>LLM 기능</dt><dd>3종 운영 중</dd></div>
+            <div><dt>LLM 기능</dt><dd>4종 운영 중</dd></div>
           </dl>
           <div class="learning-tags"><span>Claude API</span><span>AI 코딩 에이전트</span><span>컨텍스트 엔지니어링</span><span>MCP 서버 개발</span><span>A2A 구조 이해</span></div>
           <div class="work-links"><a href="/projects/prism/">PRISM 개발 사례 →</a></div>
@@ -206,7 +207,7 @@
           <li>제품 컨셉 영상과 브랜드 캐릭터, 상품 시트를 직접 제작해 공개</li>
           <li>상품 시트와 쇼핑몰 화면 시안 제작</li>
           <li>후보 디자인을 카드로 올리면 누구나 보고 공감을 누르고, 고른 시안이 그 제품의 3D 모델로 올라가는 흐름</li>
-          <li>쇼룸, WEB 페이지, 3D 모델, 영상, 시안을 한 메뉴에서 보고 댓글로 이야기</li>
+          <li>WEB 페이지, 3D 모델, 영상, 시안을 한 메뉴에서 보고 댓글로 이야기</li>
         </ul>
         <div class="work-side">
           <dl class="work-facts">
@@ -299,7 +300,7 @@
           <li>서비스 소개 영상: 화면과 자막을 코드로 구성하고 AI 음성으로 내레이션</li>
           <li>제품 영상: 부품이 펼쳐지고 합쳐지는 드론 조립 영상을 3D 모델에서 바로 렌더링</li>
           <li>3D 캐릭터 영상: 캐릭터 모델과 장면을 코드로 움직여 렌더링</li>
-          <li>뮤직비디오: Rust + WGSL로 GPU 렌더러를 직접 만들고, AI 작곡, 가사 싱크, 하드웨어 인코딩까지</li>
+          <li>뮤직비디오: AI로 곡을 만들고, 코드와 영상 AI로 장면을 만들어 가사 싱크와 편집까지 마친 뒤 유튜브에 공개</li>
           <li>완성한 영상은 공개 페이지에 올리고 장별로 바로 이동</li>
         </ul>
         <div class="work-side">
@@ -307,8 +308,8 @@
             <div><dt>공개 영상</dt><dd>비주얼 페이지 · PRISM 마케팅 페이지</dd></div>
             <div><dt>렌더링</dt><dd>GPU</dd></div>
           </dl>
-          <div class="learning-tags"><span>Rust</span><span>WGSL</span><span>three.js</span><span>Remotion</span><span>Blender</span></div>
-          <div class="work-links"><a href="/visual/#v-video">영상 보기 →</a><a href="https://page.prismlight.win/marketing/" target="_blank" rel="noopener noreferrer">PRISM 영상 모음 ↗</a></div>
+          <div class="learning-tags"><span>three.js</span><span>Blender</span><span>Google Flow</span><span>Gemini TTS</span><span>FFmpeg</span></div>
+          <div class="work-links"><a href="/visual/#v-video">영상 보기 →</a><a href="/visual/#v-music">뮤직비디오 →</a><a href="https://page.prismlight.win/marketing/" target="_blank" rel="noopener noreferrer">PRISM 영상 모음 ↗</a></div>
         </div>
       </div>
     </section>
@@ -341,6 +342,6 @@
     <iframe id="modalIframe" src="about:blank" title="문서 미리보기" loading="lazy"></iframe>
   </dialog>
 <!-- /shared:dialog -->
-  <script src="/js/app.js?v=23e16900b866"></script>
+  <script src="/js/app.js?v=e4387bc39c6f"></script>
 </body>
 </html>
