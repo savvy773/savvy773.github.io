@@ -43,7 +43,7 @@ PRISM Workspace + ERP를 1인 개발로 처음부터 설계·React/TypeScript �
 
 | | |
 |---|---|
-| **홈 `/`** | 소개와 실제 ERP 화면, 숫자 한 줄, 기술 칩, 할 수 있는 일 3묶음(9개), PRISM 공개 페이지, 경력 |
+| **홈 `/`** | 소개·숫자·기술 칩과 실제 ERP 화면, 할 수 있는 일 3묶음(9개), PRISM 공개 페이지, 경력 |
 | **할 수 있는 일 `/work/`** | 분야 9개의 흐름도·개념도·결과·기술, 분야 묶음별 색 |
 | **개인 프로젝트 `/projects/`** | 프로젝트 5개(ai-analysis, JUNS PLAY, Studio, stt-whisper, ubuntu-scr-saver), 분야별 필터, 업무 도구와 기록 4개 |
 | **PRISM ERP `/projects/prism/`** | 1인 구축 사례: 데이터 흐름, 실제 화면 쇼케이스(수치 가림), 완성 기능·설계 포인트·기술 스택 |

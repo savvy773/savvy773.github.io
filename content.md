@@ -4,7 +4,7 @@
 - `css/site.css`: layout, theme, project cards, responsive breakpoints.
 - `js/app.js`: project category filters, document previews, scroll effects, interactions.
 - `journey/`: individual career documents.
-- `resume/resume.html`: resume displayed from the navigation.
+- `resume/resume.html`: resume displayed from the navigation. Flat and quiet (owner, 2026-12-29: "modern"): each job is a list of field + one or two sentences, a fact stands once; prints on two A4 pages.
 - `assets/thumbs/`: existing project and Journey thumbnails.
 - `scripts/version-assets.mjs`: run with Node after changing CSS or JavaScript and before publishing. Adds content hashes to asset URLs so returning visitors receive the matching styles and behavior, and warns when the subset font lacks a character (then `scripts/subset-font.sh`). `scripts/check.mjs` checks the pages headless before publishing.
 
@@ -26,7 +26,7 @@ Visual page (`/visual/`) is a gallery of small cards (`.vgrid`, six in a row, tw
 
 Work page (`/work/`): every section has a picture first (a flow of steps, a small concept drawing marked 개념도, or a real screen) and only the words the picture does not say. Three colours, one per group (`data-group`: ai green, web blue, utility ochre), the same on the home page.
 
-Home layout (2026-12-28): hero (copy + real ERP screen) → one line of numbers → skill chips → `#can`, nine capabilities in three groups, each row linking into `/work/` → PRISM public pages (pets, marketing, intro: three equal columns, picture on top; one per row on a phone) → 경력 notes → `.more-links` chips. No numbers or profile links repeated elsewhere on the page.
+Home layout (2026-12-28): hero (copy, numbers and skill chips in one column so no blank is left beside the real ERP screen) → `#can`, nine capabilities in three groups (icon, name, one fact, one sentence), in the order of `/work/`; a fact stands in one row only and never repeats a hero number. The showroom belongs to CAD · 3D 설계; JunCAD may be named (owner, 2026-12-29), research topics may not (inside the company only) → PRISM public pages (pets, marketing, intro: three equal columns, picture on top; one per row on a phone) → 경력 notes → `.more-links` chips. No numbers or profile links repeated elsewhere on the page.
 
 Former-employer documents in `journey/` describe methods only: no key file names, account names, network ranges or node numbers (generalized 2026-12-28).
 

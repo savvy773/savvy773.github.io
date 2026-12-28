@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Juns — 이력서</title>
 <meta name="description" content="AI 풀스택 엔지니어 Juns 이력서. PRISM 사내 Workspace + ERP 1인 구축, 한화에너지 발전소 데이터 자동화 경력.">
-<link rel="preload" href="/assets/fonts/pretendard.woff2?v=86026c62e116" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/pretendard.woff2?v=bb760d36ce6d" as="font" type="font/woff2" crossorigin>
 <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'})()</script>
 <style>
-  @font-face { font-family: 'Pretendard'; src: url("/assets/fonts/pretendard.woff2?v=86026c62e116") format('woff2'); font-weight: 45 920; font-display: optional; }
+  @font-face { font-family: 'Pretendard'; src: url("/assets/fonts/pretendard.woff2?v=bb760d36ce6d") format('woff2'); font-weight: 45 920; font-display: optional; }
   /* Same look as juns.win: neutral grey, one soft green, light/dark from the site's theme setting. */
   @page { size: A4; margin: 12mm; }
   :root {
@@ -51,83 +51,74 @@
   .tool-btn:hover { color: var(--text); border-color: var(--border-hi); }
   .tool-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .page { background: var(--sheet); border: 1px solid var(--border); border-radius: 24px; box-shadow: var(--shadow); overflow: hidden; }
-  .resume-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 34px 36px 26px; border-bottom: 1px solid var(--border); background: radial-gradient(90% 160% at 0% 0%, var(--accent-soft), transparent 62%); }
-  .identity { display: flex; gap: 16px; align-items: center; }
-  .avatar { width: 60px; height: 60px; flex-shrink: 0; border-radius: 18px; display: grid; place-items: center; font-weight: 700; font-size: 1.6rem; color: #fff; background: linear-gradient(140deg, color-mix(in srgb, var(--accent) 78%, #fff), var(--accent)); box-shadow: 0 6px 16px -8px var(--accent), inset 0 0 0 1px rgba(255, 255, 255, .18); }
-  :root[data-theme="dark"] .avatar { color: #0f1a15; }
-  .name { margin: 0; font-size: 2.15rem; font-weight: 700; letter-spacing: -.04em; line-height: 1.1; }
-  .role { margin: 6px 0 10px; color: var(--text-2); font-size: .95rem; }
-  .role strong { color: var(--accent); font-weight: 600; }
-  .badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
-  .badge, .badge.alt { font-size: .72rem; font-weight: 500; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-hi); background: var(--sheet); color: var(--text-2); }
-  .links { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-  .links a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px 6px 11px; border-radius: 999px; border: 1px solid var(--border-hi); font-size: .8rem; font-weight: 500; color: var(--text); text-decoration: none; background: var(--sheet); transition: background .15s, color .15s, border-color .15s; }
-  .links a:hover { background: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+  .resume-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 28px; align-items: end; padding: 40px 44px 0; }
+  .name { margin: 0; font-size: 2.9rem; font-weight: 750; letter-spacing: -.05em; line-height: 1; }
+  .role { margin: 12px 0 0; font-size: 1.12rem; font-weight: 650; letter-spacing: -.02em; color: var(--accent); }
+  .summary { grid-column: 1 / -1; margin: 4px 0 0; max-width: 62ch; color: var(--text-2); font-size: .96rem; line-height: 1.75; text-wrap: pretty; }
+  .links { display: grid; gap: 7px; justify-items: start; }
+  .links a { display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 500; color: var(--text-2); text-decoration: none; }
+  .links a:hover { color: var(--accent); }
   .links svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
-  .resume-body { padding: 26px 36px 34px; }
-  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 18px; }
-  .fact { display: grid; gap: 2px; padding: 13px 16px; border: 1px solid var(--border); border-radius: var(--r); background: linear-gradient(180deg, var(--sheet), color-mix(in srgb, var(--surface) 55%, var(--sheet))); }
-  .fact b { font-size: 1.22rem; font-weight: 700; letter-spacing: -.03em; line-height: 1.25; color: var(--accent); font-variant-numeric: tabular-nums; }
-  .fact span { font-size: .78rem; color: var(--text-dim); word-break: keep-all; }
-  .summary { margin: 0 0 30px; color: var(--text-2); font-size: .94rem; line-height: 1.8; word-break: keep-all; text-wrap: pretty; }
-  .layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 32px; }
-  section { margin-bottom: 26px; }
+  .resume-body { padding: 26px 44px 44px; }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 34px; padding: 18px 0; border-radius: 18px; background: var(--accent-soft); }
+  .fact { display: grid; gap: 3px; align-content: start; padding: 0 20px; border-left: 1px solid color-mix(in srgb, var(--accent) 20%, transparent); }
+  .fact:first-child { border-left: 0; }
+  .fact b { font-size: 1.5rem; font-weight: 750; letter-spacing: -.04em; line-height: 1.2; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .fact span { font-size: .77rem; line-height: 1.45; color: var(--text-2); }
+  .layout { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 44px; }
+  section { margin-bottom: 34px; }
   section:last-child { margin-bottom: 0; }
-  h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: .74rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim); }
-  h2::after { content: ""; flex: 1; height: 1px; margin-left: 4px; background: var(--border); }
-  h2::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); }
-  .timeline { display: grid; gap: 14px; }
-  .job { position: relative; padding-left: 18px; border-left: 1px solid var(--border-hi); }
-  .job::before { content: ""; position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--sheet); border: 2px solid var(--accent); box-sizing: border-box; }
-  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-  .job-title { font-weight: 650; font-size: 1rem; letter-spacing: -.01em; }
-  .job-title em { font-style: normal; color: var(--accent); }
-  .period { font-family: var(--sans); font-size: .74rem; color: var(--text-dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .job-note { margin: 2px 0 8px; font-size: .8rem; color: var(--text-dim); }
-  .job ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 4px; font-size: .88rem; color: var(--text-2); }
-  .job li::marker { color: var(--accent); }
-  .job li strong { color: var(--text); font-weight: 600; }
-  .proj { position: relative; padding: 15px 18px; margin-bottom: 10px; border: 1px solid var(--border); border-radius: 16px; transition: border-color .15s, box-shadow .15s, transform .15s; }
-  .proj:last-child { margin-bottom: 0; }
-  .proj:hover { border-color: var(--border-hi); box-shadow: var(--shadow); transform: translateY(-1px); }
-  .proj.featured { padding-left: 22px; border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 7%, var(--sheet)), var(--sheet) 70%); }
-  .proj.featured::before { content: ""; position: absolute; left: 9px; top: 16px; bottom: 16px; width: 3px; border-radius: 3px; background: var(--accent); }
-  .proj-title { margin: 0 0 6px; font-size: .95rem; font-weight: 650; letter-spacing: -.01em; }
-  .proj-desc { margin: 0 0 10px; font-size: .86rem; color: var(--text-2); line-height: 1.65; word-break: keep-all; }
+  h2 { margin: 0 0 16px; font-size: 1.12rem; font-weight: 700; letter-spacing: -.03em; color: var(--text); }
+  .job + .job { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--border); }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
+  .job-title { font-weight: 700; font-size: 1.04rem; letter-spacing: -.02em; }
+  .job-title span { margin-left: 6px; font-weight: 500; font-size: .86rem; color: var(--text-2); }
+  .period { font-size: .76rem; color: var(--text-dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .job-note { margin: 3px 0 14px; font-size: .84rem; color: var(--text-dim); }
+  .did { display: grid; gap: 11px; margin: 0; }
+  .did div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; }
+  .did dt { padding-top: 1px; font-size: .8rem; font-weight: 650; color: var(--accent); }
+  .did dd { margin: 0; font-size: .87rem; line-height: 1.65; color: var(--text-2); text-wrap: pretty; }
+  .did b { color: var(--text); font-weight: 650; }
+  .projs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .proj { display: flex; flex-direction: column; padding: 15px 16px; border-radius: 16px; background: var(--surface); }
+  .proj-title { margin: 0 0 5px; font-size: .92rem; font-weight: 700; letter-spacing: -.02em; }
+  .proj-title small { margin-left: 5px; font-size: .72rem; font-weight: 500; color: var(--text-dim); }
+  .proj-desc { margin: 0 0 12px; font-size: .82rem; color: var(--text-2); line-height: 1.6; text-wrap: pretty; }
   .tags, .skill-chips { display: flex; flex-wrap: wrap; gap: 5px; }
-  .tags span, .skill-chips span { font-size: .72rem; font-weight: 500; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 60%, var(--sheet)); color: var(--text-2); }
-  .side-col { padding-left: 24px; border-left: 1px solid var(--border); }
-  .skill-group { margin-bottom: 14px; }
-  .skill-group:last-child { margin-bottom: 0; }
-  .skill-label { margin: 0 0 7px; font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-dim); }
-  .bg-note { margin: 0 0 10px; font-size: .84rem; color: var(--text-2); word-break: keep-all; }
-  .bg-list { display: grid; gap: 6px; }
-  .bg-row { display: flex; align-items: baseline; gap: 8px; font-size: .84rem; }
-  .bg-row b::after { content: none; }
-  .bg-row .period { margin-left: auto; padding-left: 8px; }
-  .bg-row::after { content: ""; order: 1; flex: 1; border-bottom: 1px dotted var(--border-hi); transform: translateY(-3px); }
-  .bg-row .period { order: 2; margin-left: 0; }
+  .tags { margin-top: auto; }
+  .tags span, .skill-chips span { padding: 3px 9px; border-radius: 8px; background: var(--surface); font-size: .74rem; font-weight: 500; color: var(--text-2); }
+  .tags span { background: var(--sheet); }
+  .skill-group + .skill-group { margin-top: 15px; }
+  .skill-label { margin: 0 0 7px; font-size: .76rem; font-weight: 600; color: var(--text-dim); }
+  .bg-note { margin: 0 0 12px; font-size: .84rem; color: var(--text-2); }
+  .bg-list { display: grid; gap: 9px; }
+  .bg-row { display: grid; font-size: .84rem; line-height: 1.45; }
   .bg-row b { font-weight: 600; }
   @media (max-width: 760px) {
     body { padding-top: 16px; }
-    .resume-header, .resume-body { padding-left: 20px; padding-right: 20px; }
-    .links { flex-direction: row; flex-wrap: wrap; align-items: center; }
-    .facts { grid-template-columns: 1fr; gap: 8px; }
-    .fact { grid-template-columns: auto 1fr; align-items: baseline; gap: 10px; padding: 10px 14px; }
-    .name { font-size: 1.9rem; }
-    .layout { grid-template-columns: 1fr; gap: 24px; }
-    .side-col { padding-left: 0; border-left: 0; }
+    .resume-header { grid-template-columns: 1fr; padding: 26px 20px 0; }
+    .resume-body { padding: 22px 20px 28px; }
+    .links { display: flex; flex-wrap: wrap; gap: 6px 16px; order: 1; }
+    .name { font-size: 2.4rem; }
+    .facts { grid-template-columns: 1fr 1fr; gap: 16px 0; }
+    .fact:nth-child(odd) { border-left: 0; }
+    .layout { grid-template-columns: 1fr; gap: 34px; }
+    .did div { grid-template-columns: 1fr; gap: 1px; }
+    .projs { grid-template-columns: 1fr; }
   }
   @media print {
-    :root, :root[data-theme="dark"] { --bg: #fff; --sheet: #fff; --surface: #f3f4f2; --text: #111; --text-2: #333; --text-dim: #555; --border: #e3e5e2; --border-hi: #cfd2ce; --accent: #047857; --shadow: none; }
+    :root, :root[data-theme="dark"] { --bg: #fff; --sheet: #fff; --surface: #f3f4f2; --text: #111; --text-2: #333; --text-dim: #555; --border: #e3e5e2; --border-hi: #cfd2ce; --accent: #047857; --accent-soft: #e8f3ee; --shadow: none; }
     body { padding: 0; }
     .toolbar { display: none; }
     .page { border: 0; border-radius: 0; box-shadow: none; }
-    .resume-header { background: none; padding-top: 6px; }
-    .avatar { box-shadow: none; }
-    .fact { break-inside: avoid; background: none; }
-    .proj, .proj:hover { transform: none; box-shadow: none; }
-    .proj { break-inside: avoid; }
+    html { font-size: 13px; }
+    .resume-header { padding: 0; }
+    .resume-body { padding: 18px 0 0; }
+    .facts { margin-bottom: 22px; }
+    .layout { gap: 30px; }
+    .facts, .proj, .did div, .skill-group, section:not(:first-child) { break-inside: avoid; }
+    .facts, .proj, .tags span, .skill-chips span { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   }
   /* tech chips: brand logo in its brand colour; falls back to the text colour where the brand colour would vanish (near-white in light, near-black in dark) */
   [data-icon]::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-right: 0.38em; vertical-align: -0.14em; background: var(--icon-color, currentColor); -webkit-mask: var(--icon-mask) center / contain no-repeat; mask: var(--icon-mask) center / contain no-repeat; }
@@ -167,17 +158,9 @@
 
   <article class="page" role="main">
     <header class="resume-header">
-      <div class="identity">
-        <div class="avatar" aria-hidden="true">J</div>
-        <div>
-          <h1 class="name">Juns</h1>
-          <p class="role"><strong>AI 풀스택 엔지니어</strong> · AI Full-Stack Engineer</p>
-          <div class="badge-row">
-            <span class="badge">Automation</span>
-            <span class="badge alt">Data Pipeline</span>
-            <span class="badge">Full-stack</span>
-          </div>
-        </div>
+      <div>
+        <h1 class="name">Juns</h1>
+        <p class="role">AI 풀스택 엔지니어</p>
       </div>
       <nav class="links" aria-label="연락처">
         <a href="https://github.com/savvy773" target="_blank" rel="noopener noreferrer">
@@ -193,149 +176,112 @@
           linkedin.com/in/juns-dev
         </a>
       </nav>
+      <p class="summary">영업관리와 고객지원을 10년 넘게 하고 AI 엔지니어로 전환했습니다. 지금은 회사의 업무 플랫폼을 기획부터 운영까지 혼자 맡고 있고, CAD와 시뮬레이션, 연구로 범위를 넓히고 있습니다. 현장의 요청을 듣고 직접 만들어 배포까지 합니다.</p>
     </header>
 
     <div class="resume-body">
       <div class="facts" aria-label="핵심 요약">
-        <div class="fact"><b>2022~</b><span>생성형 AI 활용·학습</span></div>
-        <div class="fact"><b>10년+</b><span>영업관리·고객지원 경력</span></div>
-        <div class="fact"><b>1주 → 1일</b><span>업무 자동화로 단축</span></div>
-        <div class="fact"><b>1인 구축</b><span>Workspace + ERP, 기획부터 운영</span></div>
+        <div class="fact"><b>1인 구축</b><span>사내 업무 플랫폼</span></div>
+        <div class="fact"><b>49개</b><span>운영 중인 ERP 화면</span></div>
+        <div class="fact"><b>1주 → 1일</b><span>한화에너지 업무 자동화</span></div>
+        <div class="fact"><b>2022~</b><span>생성형 AI 활용</span></div>
       </div>
-      <p class="summary">
-        영업관리 및 고객지원 분야에서 10년 넘게 경력을 쌓은 뒤, 한화에너지에서 AI 엔지니어로 직무를 전환했습니다. 생성형 AI는 2022년 초기부터 꾸준히 쓰고 배워 왔습니다.
-        한화에너지에서는 태양광 발전소 모니터링 시스템과 업무 자동화를 개발해, 약 1주일 걸리던 업무를 1일로 단축했습니다.
-        현재는 PRISM에서 사내 통합 플랫폼(Workspace + ERP)을 기획·설계·개발·배포까지 단독으로 구축해 운영하고 있으며, Claude API 기반 AI 기능(상담 요약, 품목 매칭 추천, 대본 생성)을 실무에 적용했습니다.
-        React·TypeScript 프론트엔드와 Python(FastAPI)·PostgreSQL 백엔드를 중심으로, Rust·WGSL GPU 렌더링까지 직접 다룹니다.
-      </p>
 
       <div class="layout">
         <div class="main-col">
           <section>
-            <h2>Experience</h2>
-            <div class="timeline">
-              <div class="job">
-                <div class="job-head">
-                  <div class="job-title"><em>PRISM (프리즘라이트)</em> — AI 풀스택 엔지니어</div>
-                  <span class="period">2026.09 – 현재</span>
-                </div>
-                <div class="job-note">사내 통합 플랫폼 'PRISM Workspace + ERP' 기획·설계·개발·배포 단독 구축 (커밋 4,900+)</div>
-                <ul>
-                  <li><strong>AI 기능</strong>: Claude API로 CS 상담 요약(개인정보 마스킹 후 전송), 미분류 품목 자동 매칭 추천, 마케팅 영상 대본 생성</li>
-                  <li><b>MCP 서버</b> 개발: AI 도구가 운영 데이터를 직접 조회, 계정 권한으로 접근 범위 통제·민감 정보 숨김</li>
-                  <li>쇼핑몰·이카운트 데이터 자동 수집, 온라인 매출 집계, 정산·월 결산, 구매 결재, 재고, 총무 자산 관리, CS 기능 개발</li>
-                  <li>3개 서비스(인증·Workspace·ERP), <strong>ERP 화면 49개</strong> 운영</li>
-                  <li><strong>AI 코딩 에이전트</strong> 기반 개발: 현장 이슈 접수부터 수정·배포까지 자동화된 협업 흐름 구축</li>
-                  <li>회사 뮤직비디오 제작: <strong>Rust + WGSL(wgpu) GPU 렌더러</strong> 직접 개발, AI 작곡 · whisper.cpp 가사 싱크 · NVENC 인코딩</li>
-                  <li>가상 환경·시뮬레이션: 브라우저에서 걸어 다니는 3D 쇼룸(three.js), 물리 엔진(MuJoCo)과 구조 해석(FEM)으로 설계안 비교</li>
-                </ul>
-              </div>
-              <div class="job">
-                <div class="job-head">
-                  <div class="job-title"><em>한화에너지</em> — AI 엔지니어 (프로)</div>
-                  <span class="period">2024.11 – 2026.05</span>
-                </div>
-                <div class="job-note">영업관리 경력에서 개발 직무로 전환한 첫 포지션</div>
-                <ul>
-                  <li><strong>태양광 O&amp;M(운영·유지보수)</strong> 웹 서비스 개발 및 운영</li>
-                  <li><strong>HEIS TAG 관리·QC·SQL</strong> 데이터 관리 및 TCS 트래커 연동 모니터링 자동화</li>
-                  <li>누락 데이터 복구를 위한 <strong>InfluxDB Backfill 자동화</strong> (Tauri GUI)</li>
-                  <li>백엔드(Python·Rust) &amp; 프론트엔드(Vue·TS) <strong>풀스택 개발</strong></li>
-                  <li><strong>업무 자동화</strong>로 기존 1주일 소요 업무를 <strong>1일로 단축</strong></li>
-                  <li>한화오션과 협업한 크레인 통과 충돌 시뮬레이션 참여</li>
-                </ul>
-              </div>
+            <h2>경력</h2>
+            <div class="job">
+              <div class="job-head"><div class="job-title">PRISM (프리즘라이트)<span>AI 풀스택 엔지니어</span></div><span class="period">2026.09 – 현재</span></div>
+              <p class="job-note">사내 통합 플랫폼 PRISM Workspace + ERP 단독 구축·운영 (커밋 4,900+)</p>
+              <dl class="did">
+                <div><dt>ERP · 협업</dt><dd>인증·Workspace·ERP 3개 서비스. 매출 집계, 정산·월 결산, 구매 결재, 재고, 자산, CS와 문서·일정·메시지. 쇼핑몰·이카운트 데이터 자동 수집</dd></div>
+                <div><dt>AI 기능</dt><dd>사내 AI 도우미 <b>PRISM 펫</b>: 권한 안에서 문서와 숫자를 찾아 답하고 그래프와 Excel 생성. Claude API로 상담 요약(개인정보 가림), 품목 매칭 추천, 영상 대본 생성</dd></div>
+                <div><dt>MCP · 에이전트</dt><dd>AI 도구가 운영 데이터를 조회하는 <b>MCP 서버</b>(계정 권한으로 범위 통제). 이슈 접수부터 수정·배포까지 AI 코딩 에이전트로 자동화</dd></div>
+                <div><dt>CAD · 3D</dt><dd>브라우저 CAD <b>JunCAD</b> 직접 개발: 치수를 바꾸면 부품을 다시 만들고 STEP·STL로 출력. 걸어 다니는 3D 쇼룸 제작</dd></div>
+                <div><dt>시뮬레이션 · R&amp;D</dt><dd>제품을 가상 환경에서 써 보고(<b>MuJoCo</b>) 강도를 계산(<b>FEM</b>)해 설계안 비교. 선행 논문 조사와 계산 검증</dd></div>
+                <div><dt>영상</dt><dd>회사 뮤직비디오 제작: <b>Rust + WGSL GPU 렌더러</b> 직접 개발, AI 작곡, 가사 싱크, NVENC 인코딩</dd></div>
+              </dl>
+            </div>
+            <div class="job">
+              <div class="job-head"><div class="job-title">한화에너지<span>AI 엔지니어 (프로)</span></div><span class="period">2024.11 – 2026.05</span></div>
+              <p class="job-note">영업관리 경력에서 개발 직무로 전환한 첫 포지션</p>
+              <dl class="did">
+                <div><dt>웹 서비스</dt><dd><b>태양광 O&amp;M</b>(운영·유지보수) 웹 서비스 풀스택 개발·운영(Python·Rust, Vue·TypeScript)</dd></div>
+                <div><dt>데이터</dt><dd>HEIS TAG 관리·QC·SQL, TCS 트래커 연동 모니터링 자동화</dd></div>
+                <div><dt>시뮬레이션</dt><dd>한화오션과 협업한 크레인 통과 충돌 시뮬레이션 참여</dd></div>
+              </dl>
             </div>
           </section>
 
           <section>
-            <h2>Projects</h2>
-          <article class="proj featured">
-            <h3 class="proj-title">PRISM Workspace + ERP — 사내 업무 플랫폼 1인 구축</h3>
-            <p class="proj-desc">
-              문서·주간업무·일정·메시지·문의(Workspace)와 쇼핑몰·결제·이카운트 자동 수집, Staging 검증·승인, 매출 원장, 정산·대사·경영 보고, 구매 결재·발주·재고·CS(ERP)를
-              기획부터 데이터 모델·화면·API·배포·운영까지 1인 개발로 만들었습니다. 웹 버전 완성, 운영 중.
-            </p>
-            <div class="tags">
-              <span data-icon="react">React</span><span data-icon="typescript">TypeScript</span><span data-icon="fastapi">FastAPI</span><span data-icon="postgresql">PostgreSQL</span><span data-icon="docker">Docker</span><span data-icon="caddy">Caddy</span>
+            <h2>프로젝트</h2>
+            <div class="projs">
+              <article class="proj">
+                <h3 class="proj-title">HEIS Tool<small>한화에너지</small></h3>
+                <p class="proj-desc">TAG 등록부터 QC 검증, 누락 데이터 복구(Backfill), PVsyst 업로드까지 묶은 GUI 도구. 사용자별 SSH 터널로 동시 작업 충돌을 막음</p>
+                <div class="tags"><span data-icon="python">Python</span><span data-icon="influxdb">InfluxDB</span><span data-icon="tauri">Tauri</span><span>SQL</span></div>
+              </article>
+              <article class="proj">
+                <h3 class="proj-title">OPC-ISL Engine<small>한화에너지</small></h3>
+                <p class="proj-desc">발전소마다 다른 OPC 태그 파일을 표준 형식으로 변환. 발전소와 형식을 파일 내용으로 자동 감지</p>
+                <div class="tags"><span data-icon="python">Python</span><span>OPC UA</span><span>XLSX</span></div>
+              </article>
+              <article class="proj">
+                <h3 class="proj-title">JUNS PLAY<small>개인</small></h3>
+                <p class="proj-desc">설치 없이 PC와 휴대폰에서 바로 하는 웹 게임 6종, 실시간 랭킹</p>
+                <div class="tags"><span>JavaScript</span><span>Cloudflare</span></div>
+              </article>
+              <article class="proj">
+                <h3 class="proj-title">Juns Music<small>개인</small></h3>
+                <p class="proj-desc">AI로 곡을 만들고 영상까지 완성해 유튜브에 공개한 뮤직비디오 6편</p>
+                <div class="tags"><span>AI 작곡</span><span>영상 AI</span><span>FFmpeg</span></div>
+              </article>
             </div>
-          </article>
-            <article class="proj">
-              <h3 class="proj-title">HEIS Tool — 발전소 데이터 통합 자동화 툴</h3>
-              <p class="proj-desc">
-                TAG 관리·SQL 등록·QC 검증·Backfill·PVsyst 업로드를 통합한 GUI 툴.
-                대용량 CSV를 InfluxDB Line Protocol로 변환·적재하는 Backfill 파이프라인 포함.
-                사용자별 격리 SSH 터널로 다중 사용자 동시 작업 시 프로세스 충돌을 차단.
-              </p>
-              <div class="tags">
-                <span data-icon="python">Python</span><span data-icon="influxdb">InfluxDB</span><span>SSH</span><span>SQL</span><span data-icon="tauri">Tauri</span>
-              </div>
-            </article>
-            <article class="proj">
-              <h3 class="proj-title">OPC-ISL Engine — OPC 태그 → HEIS 표준 변환</h3>
-              <p class="proj-desc">
-                발전소마다 다른 OPC 원본 태그 파일을 HEIS Import 표준 포맷으로 변환하는 Windows 데스크톱 툴.
-                발전소명·타입·OPC 형식을 파일 내용 기반으로 자동 감지해 수작업 매핑을 최소화.
-              </p>
-              <div class="tags">
-                <span data-icon="python">Python</span><span>OPC UA</span><span>XLSX</span>
-              </div>
-            </article>
           </section>
         </div>
 
         <aside class="side-col">
           <section>
-            <h2>Skills</h2>
+            <h2>기술</h2>
             <div class="skill-group">
-              <p class="skill-label">Backend</p>
-              <div class="skill-chips">
-                <span data-icon="python">Python</span><span data-icon="fastapi">FastAPI</span><span data-icon="rust">Rust</span><span data-icon="openjdk">Java</span><span data-icon="go">Go</span><span>SQL</span><span data-icon="cplusplus">C++</span>
-              </div>
+              <p class="skill-label">백엔드</p>
+              <div class="skill-chips"><span data-icon="python">Python</span><span data-icon="fastapi">FastAPI</span><span data-icon="rust">Rust</span><span data-icon="openjdk">Java</span><span data-icon="go">Go</span><span data-icon="cplusplus">C++</span><span>SQL</span></div>
             </div>
             <div class="skill-group">
-              <p class="skill-label">Frontend</p>
-              <div class="skill-chips">
-                <span data-icon="vuedotjs">Vue</span><span data-icon="react">React</span><span data-icon="typescript">TypeScript</span><span data-icon="vite">Vite</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <p class="skill-label">Data</p>
-              <div class="skill-chips">
-                <span data-icon="postgresql">PostgreSQL</span><span data-icon="influxdb">InfluxDB</span><span>Backfill</span><span>ETL</span><span>Time-series</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <p class="skill-label">Infra</p>
-              <div class="skill-chips">
-                <span data-icon="docker">Docker</span><span data-icon="caddy">Caddy</span><span>systemd</span><span>Cloudflare</span>
-              </div>
+              <p class="skill-label">프론트엔드</p>
+              <div class="skill-chips"><span data-icon="react">React</span><span data-icon="typescript">TypeScript</span><span data-icon="vuedotjs">Vue</span><span data-icon="vite">Vite</span></div>
             </div>
             <div class="skill-group">
               <p class="skill-label">AI</p>
-              <div class="skill-chips">
-                <span>Claude API</span><span>LLM 자동화</span><span>AI 코딩 에이전트</span><span>Context Eng.</span>
-              </div>
+              <div class="skill-chips"><span>Claude API</span><span>MCP</span><span>AI 코딩 에이전트</span><span>Context Eng.</span></div>
             </div>
             <div class="skill-group">
-              <p class="skill-label">H/W · S/W</p>
-              <div class="skill-chips">
-                <span>PC 조립</span><span>장애 진단</span><span>트러블슈팅</span>
-              </div>
+              <p class="skill-label">CAD · 3D · 시뮬레이션</p>
+              <div class="skill-chips"><span>OpenCascade</span><span>three.js</span><span>WebGPU</span><span>Blender</span><span>MuJoCo</span><span>FEM</span></div>
             </div>
             <div class="skill-group">
-              <p class="skill-label">Language</p>
-              <div class="skill-chips">
-                <span>한국어</span><span>영어</span>
-              </div>
+              <p class="skill-label">데이터</p>
+              <div class="skill-chips"><span data-icon="postgresql">PostgreSQL</span><span data-icon="influxdb">InfluxDB</span><span>ETL</span><span>시계열</span></div>
+            </div>
+            <div class="skill-group">
+              <p class="skill-label">인프라</p>
+              <div class="skill-chips"><span data-icon="docker">Docker</span><span data-icon="caddy">Caddy</span><span>systemd</span><span>Cloudflare</span></div>
+            </div>
+            <div class="skill-group">
+              <p class="skill-label">하드웨어</p>
+              <div class="skill-chips"><span>PC 조립</span><span>장애 진단</span></div>
+            </div>
+            <div class="skill-group">
+              <p class="skill-label">언어</p>
+              <div class="skill-chips"><span>한국어</span><span>영어</span></div>
             </div>
           </section>
 
           <section>
-            <h2>Background</h2>
+            <h2>이전 경력</h2>
             <p class="bg-note">
-              개발 전환 전 영업관리·채널 운영·고객 기술지원 10년+.
-      HP 서버 채널 관리 팀장, 현대·기아자동차 거점 핫라인 운영 경험.
+              HP 서버 채널 관리 팀장, 현대·기아자동차 거점 핫라인 운영 경험.
             </p>
             <div class="bg-list">
               <div class="bg-row"><b>직무 전환 준비</b><span class="period">2017.11 – 2024.10</span></div>
