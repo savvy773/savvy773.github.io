@@ -1,5 +1,13 @@
-# Cloudflare static-asset headers. CSS/JS are always referenced with ?v=<content hash>,
-# so they can be cached for good; images change name when replaced, so a week is safe.
+# Every page. Inline scripts and handlers are part of these static pages, so they are allowed;
+# nothing may load from another site except the videos and the two guides' web fonts.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' https://media.juns.win https://media.prismlight.win; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+# CSS/JS are always referenced with ?v=<content hash>, so they can be cached for good;
+# images and fonts change name when replaced, so a week is safe.
 /css/*
   Cache-Control: public, max-age=31536000, immutable
 /js/*

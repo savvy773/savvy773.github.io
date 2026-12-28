@@ -5,6 +5,7 @@ export default {
 		name: "juns",
 		compatibilityDate: "2026-10-17",
 		observability: { enabled: false },
+		assets: { notFoundHandling: "404-page" },
 		domains: ["juns.win", "www.juns.win"],
 	},
 };
