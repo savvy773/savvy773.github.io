@@ -1,7 +1,8 @@
 # Every page. Inline scripts and handlers are part of these static pages, so they are allowed;
-# nothing may load from another site except the videos and the two guides' web fonts.
+# from other sites only the videos, the journey documents' web fonts and Cloudflare Web Analytics
+# (Cloudflare adds its script at the edge, so only a check with SITE=https://juns.win sees it).
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' https://media.juns.win https://media.prismlight.win; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' https://media.juns.win https://media.prismlight.win; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

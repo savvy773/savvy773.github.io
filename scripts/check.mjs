@@ -1,5 +1,6 @@
 // Headless check of the whole site on a local server that applies _headers, before publishing.
 //   NODE_PATH=<dir>/node_modules node scripts/check.mjs           (dir: any project with playwright installed)
+//   SITE=https://juns.win … node scripts/check.mjs                the live site, after a deploy (Cloudflare adds a script there)
 //   … node scripts/check.mjs --shots                              also re-takes the README preview and the link-preview picture
 // Fails on: page errors, missing files, layout shift, sideways overflow, and the bugs fixed on 2026-12-28.
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
