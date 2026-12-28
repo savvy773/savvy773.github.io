@@ -33,6 +33,11 @@ const wait = (page, ms) => page.waitForTimeout(ms);
 
 const pages = ['/', '/work/', '/projects/', '/projects/prism/', '/visual/', '/resume/resume.html', '/404.html',
   '/journey/juns-review.html', '/journey/hw-ssh-security.html', '/journey/hw-handover-report.html', '/journey/hw-heis-tool-guide.html', '/journey/hw-opc-isl-guide.html'];
+// The former employer's documents describe methods only (content.md): no server numbers, addresses or login accounts.
+for (const path of pages.filter((p) => p.startsWith('/journey/hw-'))) {
+  const told = readFileSync(join(root, path), 'utf8').match(/Node (\d{2,}|\d+ \(\d+\))|\b(10|172|192)\.\d{1,3}\.[\dx]{1,3}\.[\dx]{1,3}\b|ec2-user/);
+  expect(!told, `${path}: names a server (${told?.[0]})`);
+}
 const views = [['desktop', 1085, 1270, 'light'], ['dark', 1085, 1270, 'dark'], ['wide', 2560, 1300, 'light'], ['phone', 390, 844, 'light']];
 for (const [name, width, height, colorScheme] of views) {
   const context = await browser.newContext({ viewport: { width, height }, colorScheme, isMobile: name === 'phone', hasTouch: name === 'phone' });
