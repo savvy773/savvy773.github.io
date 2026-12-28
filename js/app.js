@@ -318,43 +318,45 @@
     const img = [...link.querySelectorAll('img')].find((i) => getComputedStyle(i).display !== 'none') || link.querySelector('img');
     return openModal(img.currentSrc || img.src, link.dataset.title, event);
   };
-  // ── tap-to-play videos: the whole picture plays/pauses; native controls appear after the first play ──
-  const players = [...document.querySelectorAll('video[data-player]')];
-  players.forEach((video) => {
+  // ── films: a card opens one large player, with the film's words and chapters under it ──
+  const filmDialog = document.getElementById('filmDialog');
+  if (filmDialog) {
+    const video = filmDialog.querySelector('video');
+    const chapters = filmDialog.querySelector('.film-chapters');
+    const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
     video.volume = 0.5; // start at half volume (iOS ignores this: its volume is the hardware buttons)
-    const box = video.closest('.player');
-    const start = () => {
-      if (box) box.classList.add('is-started');
-      video.controls = true;
-    };
-    const toggle = () => { if (video.paused) video.play().catch(() => {}); else video.pause(); };
-    video.addEventListener('play', () => {
-      start();
-      players.forEach((other) => { if (other !== video) other.pause(); });
+    document.addEventListener('click', (e) => {
+      const card = e.target.closest('a[data-film]');
+      if (!card || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      filmDialog.querySelector('.film-title').textContent = card.querySelector('.vcard-title').textContent;
+      filmDialog.querySelector('.film-info p').textContent = card.dataset.desc;
+      chapters.replaceChildren(...(card.dataset.chapters?.split('|') ?? []).map((line) => {
+        const at = line.indexOf(' ');
+        const button = Object.assign(document.createElement('button'), { type: 'button' });
+        button.dataset.t = line.slice(0, at);
+        button.append(Object.assign(document.createElement('span'), { textContent: clock(button.dataset.t) }), line.slice(at + 1));
+        return button;
+      }));
+      video.poster = card.querySelector('img').src;
+      video.src = card.href;
+      filmDialog.showModal();
+      video.play().catch(() => { /* autoplay blocked: the controls are there */ });
     });
-    box?.querySelector('.player-play')?.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); video.play().catch(() => {}); });
-    // a transparent layer takes clicks on the picture (browsers differ on whether the video itself toggles);
-    // after the first play it stops above the native control bar
-    box?.querySelector('.player-hit')?.addEventListener('click', toggle);
-  });
-
-  // ── film chapters: jump the linked video to a scene and mark the chapter being watched ──
-  document.querySelectorAll('.film-chapters[data-video]').forEach((list) => {
-    const video = document.getElementById(list.dataset.video);
-    if (!video) return;
-    const buttons = [...list.querySelectorAll('button[data-t]')];
-    list.addEventListener('click', (e) => {
-      const b = e.target.closest('button[data-t]');
-      if (!b) return;
-      video.currentTime = Number(b.dataset.t);
-      video.play().catch(() => { /* autoplay blocked: the position is still set */ });
+    chapters.addEventListener('click', (e) => {
+      const button = e.target.closest('button');
+      if (!button) return;
+      video.currentTime = Number(button.dataset.t);
+      video.play().catch(() => {});
     });
     video.addEventListener('timeupdate', () => {
-      let current = buttons[0];
-      for (const b of buttons) if (video.currentTime >= Number(b.dataset.t)) current = b;
-      buttons.forEach((b) => b.setAttribute('aria-current', String(b === current)));
+      const buttons = [...chapters.children];
+      const now = buttons.findLast((b) => video.currentTime >= Number(b.dataset.t));
+      buttons.forEach((b) => b.setAttribute('aria-current', String(b === now)));
     });
-  });
+    filmDialog.addEventListener('click', (e) => { if (e.target === filmDialog || e.target.closest('.modal-close')) filmDialog.close(); });
+    filmDialog.addEventListener('close', () => { video.removeAttribute('src'); video.load(); });
+  }
 
   window.openModal = openModal;
   window.closeModal = closeModal;

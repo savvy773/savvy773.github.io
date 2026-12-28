@@ -24,9 +24,9 @@
 <meta property="og:image:height" content="630">
 <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'})()</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a7355'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-weight='700' font-size='16' fill='%23ffffff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="/assets/fonts/pretendard.woff2?v=3d41fa64c36a" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/pretendard.woff2?v=86026c62e116" as="font" type="font/woff2" crossorigin>
 <script type="speculationrules">{"prefetch":[{"urls":["/","/projects/","/projects/prism/"],"eagerness":"eager"}],"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/resume/*"}},{"not":{"href_matches":"/journey/*"}},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
-<link rel="stylesheet" href="/css/site.css?v=13fd36240f3d">
+<link rel="stylesheet" href="/css/site.css?v=37d2acd446be">
 <!-- /shared:head -->
 </head>
 <body data-page="home">
@@ -119,19 +119,19 @@
         <p class="section-sub"><a href="/work/">자세히 보기 →</a></p>
       </div>
       <div class="can-grid">
-        <div class="can-col glass">
+        <div class="can-col glass" data-group="ai">
           <h3>AI와 데이터</h3>
           <a class="can-row" href="/work/#agent"><strong>AI 에이전트 활용</strong><span class="can-fact">운영 배포 1,900회+</span><span class="can-desc">여러 코딩 에이전트를 병렬로 돌리고 검증을 통과한 변경만 배포합니다. Claude API 기능을 실무에 붙이고, 운영 데이터와 잇는 MCP 서버도 만들었습니다.</span></a>
           <a class="can-row" href="/work/#automation"><strong>업무 자동화</strong><span class="can-fact">1주 걸리던 일을 1일로</span><span class="can-desc">사람이 손으로 옮기고 맞춰 보던 일을 도구로 바꿉니다. 한화에너지에서는 발전소 데이터 작업을 도구 하나로 묶었습니다.</span></a>
           <a class="can-row" href="/work/#data"><strong>데이터 연동 · 대시보드</strong><span class="can-fact">태양광 O&amp;M · 시계열 데이터</span><span class="can-desc">태양광 발전소 운영(O&amp;M) 데이터를 연동하고 대시보드로 보여 줬습니다. 빠진 데이터를 되살리는 일까지 자동으로 처리합니다.</span></a>
         </div>
-        <div class="can-col glass">
+        <div class="can-col glass" data-group="web">
           <h3>제품과 콘텐츠</h3>
           <a class="can-row" href="/work/#erp"><strong>ERP 구축</strong><span class="can-fact">1인 구축 · 49개 화면</span><span class="can-desc">매출, 정산, 구매, 재고, 인사와 협업 공간까지. 데이터 모델부터 화면, API, 배포, 운영을 혼자 했습니다.</span></a>
           <a class="can-row" href="/work/#marketing"><strong>상품 디자인 · 마케팅</strong><span class="can-fact">영상 · 시안 · 공개 페이지</span><span class="can-desc">제품 영상, 상품 시트, 3D 모델, 후보 디자인을 한곳에 모으고 사내에서 공감으로 고르는 시안 갤러리를 만들었습니다.</span></a>
-          <a class="can-row" href="/work/#video"><strong>영상 제작</strong><span class="can-fact">공개 영상 9편</span><span class="can-desc">코드로 만든 소개 영상, 부품이 펼쳐지는 드론 조립 영상, AI로 곡을 만들고 영상까지 완성한 뮤직비디오.</span></a>
+          <a class="can-row" href="/work/#video"><strong>영상 제작</strong><span class="can-fact">공개 영상 12편</span><span class="can-desc">코드로 만든 소개 영상, 부품이 펼쳐지는 드론 조립 영상, AI로 곡을 만들고 영상까지 완성한 뮤직비디오.</span></a>
         </div>
-        <div class="can-col glass">
+        <div class="can-col glass" data-group="utility">
           <h3>3D와 시뮬레이션</h3>
           <a class="can-row" href="/work/#virtual"><strong>가상 환경</strong><span class="can-fact">사내 쇼룸 · three.js</span><span class="can-desc">브라우저에서 걸어 다니는 3D 쇼룸을 만들었습니다. 가구와 조명을 방에 놓고 직접 둘러보며 체험합니다.</span></a>
           <a class="can-row" href="/work/#simulation"><strong>시뮬레이션</strong><span class="can-fact">MuJoCo · FEM</span><span class="can-desc">물리 엔진으로 사용 상황을 재현하고, 그 힘으로 구조 강도를 계산해 설계안을 비교합니다. 크레인 충돌 시뮬레이션에도 참여했습니다.</span></a>
@@ -146,8 +146,8 @@
         <p class="section-sub">공개 페이지</p>
       </div>
       <div class="mini-showcase-grid">
-        <a class="mini-showcase-card is-wide glass" href="https://page.prismlight.win/#pets" target="_blank" rel="noopener noreferrer">
-          <img class="mini-showcase-thumb" src="/assets/thumbs/prism-pets.avif" width="640" height="556" alt="PRISM 펫과 대화하는 예시 화면" loading="lazy" decoding="async">
+        <a class="mini-showcase-card glass" href="https://page.prismlight.win/#pets" target="_blank" rel="noopener noreferrer">
+          <img class="mini-showcase-thumb" src="/assets/thumbs/prism-pets-chat.avif" width="640" height="320" alt="PRISM 펫과 대화하는 예시 화면" loading="lazy" decoding="async">
           <div class="mini-showcase-body">
             <span class="mini-showcase-kicker">사내 AI 도우미 · Claude</span>
             <strong class="mini-showcase-title">PRISM 펫</strong>
@@ -250,6 +250,6 @@
     <iframe id="modalIframe" src="about:blank" title="문서 미리보기" loading="lazy"></iframe>
   </dialog>
 <!-- /shared:dialog -->
-  <script src="/js/app.js?v=e4387bc39c6f"></script>
+  <script src="/js/app.js?v=edb532e97105"></script>
 </body>
 </html>

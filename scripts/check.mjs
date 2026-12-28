@@ -93,14 +93,22 @@ const context = await browser.newContext({ viewport: { width: 1085, height: 1270
   await page.click('.theme-toggle');
 
   await page.goto(`${base}/visual/`);
-  const both = await page.evaluate(() => {
-    const [a, b] = document.querySelectorAll('video');
-    let paused = false;
-    a.pause = () => { paused = true; };
-    b.dispatchEvent(new Event('play'));
-    return paused;
-  });
-  expect(both, 'a second video does not pause the first');
+  const wrong = await page.evaluate(() => Promise.all([...document.querySelectorAll('a[data-film]')].map((card) => new Promise((done) => {
+    const film = Object.assign(document.createElement('video'), { preload: 'metadata', src: card.href });
+    const said = card.querySelector('.vcard-dur').textContent;
+    film.onerror = () => done(`${card.href} does not play`);
+    film.onloadedmetadata = () => {
+      const [m, s] = said.split(':').map(Number);
+      done(Math.abs(film.duration - m * 60 - s) > 1 ? `${card.href} is ${Math.round(film.duration)} s, the card says ${said}: replaced? renew its poster too` : '');
+    };
+  }))));
+  problems.push(...wrong.filter(Boolean));
+  await page.click('a[data-film]');
+  await wait(page, 1500);
+  expect(await page.evaluate(() => document.getElementById('filmDialog').open && document.querySelector('.film-chapters').children.length > 0), 'a film card does not open the player');
+  await page.keyboard.press('Escape');
+  await wait(page, 200);
+  expect(await page.evaluate(() => !document.querySelector('#filmDialog video').hasAttribute('src')), 'the film goes on after its window is closed');
 
   await page.goto(`${base}/projects/`);
   const badges = await page.evaluate(() => [...document.querySelectorAll('.repo-card')].filter((card) => {
@@ -129,5 +137,5 @@ if (process.argv.includes('--shots') && !problems.length) {
 }
 await browser.close();
 server.close();
-console.log(problems.length ? problems.join('\n') : `OK: ${pages.length} pages × ${views.length} screens, 8 behaviours`);
+console.log(problems.length ? problems.join('\n') : `OK: ${pages.length} pages × ${views.length} screens, 9 behaviours`);
 process.exitCode = problems.length ? 1 : 0;
