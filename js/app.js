@@ -56,13 +56,17 @@
   const modalTitle = document.getElementById('modalTitle');
   const modalNewTab = document.getElementById('modalNewTab');
 
+  // replace() keeps the preview out of the browser history, so Back still leaves the page
+  const show = (url) => iframe.contentWindow.location.replace(url);
+  let unload;
+
   function openModal(url, title, event) {
     if (event) {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1) return true;
       event.preventDefault();
     }
-    const sep = url.includes('?') ? '&' : '?';
-    iframe.src = url + sep + 'v=' + Date.now();
+    clearTimeout(unload);
+    show(url);
     modalTitle.textContent = title;
     modalNewTab.href = url;
     dialog.showModal();
@@ -85,7 +89,7 @@
     if (document.activeElement && typeof document.activeElement.blur === 'function') {
       document.activeElement.blur();
     }
-    setTimeout(() => { iframe.src = 'about:blank'; }, 200);
+    unload = setTimeout(() => show('about:blank'), 200);
   });
 
   // ── scroll: topbar 상태만 ──
@@ -197,23 +201,25 @@
       const dark = root.dataset.theme === 'dark';
       btn.setAttribute('aria-pressed', String(dark));
       btn.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
-      if (meta) meta.content = dark ? '#232629' : '#f5f6f4';
+      if (meta) meta.content = dark ? '#26292c' : '#f6f7f6';
     }
-    btn.addEventListener('click', () => {
-      const dark = root.dataset.theme !== 'dark';
+    const set = (dark) => {
       if (dark) root.dataset.theme = 'dark';
       else delete root.dataset.theme;
-      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (_) { /* storage blocked */ }
       sync();
+    };
+    btn.addEventListener('click', () => {
+      const dark = root.dataset.theme !== 'dark';
+      set(dark);
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (_) { /* storage blocked */ }
     });
+    // a choice made in another open tab applies here too
+    addEventListener('storage', (e) => { if (e.key === 'theme' && e.newValue) set(e.newValue === 'dark'); });
     // switching the system theme while the page is open follows along, unless the visitor chose one
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
       let chosen = null;
       try { chosen = localStorage.getItem('theme'); } catch (_) { /* storage blocked */ }
-      if (chosen) return;
-      if (e.matches) root.dataset.theme = 'dark';
-      else delete root.dataset.theme;
-      sync();
+      if (!chosen) set(e.matches);
     });
     sync();
   })();
@@ -231,11 +237,14 @@
     let timer = null;
     let played = false;
 
-    slides.forEach((s) => { s.hidden = false; });
+    // a hidden slide loads no picture: open the next one ahead of time, all of them once the visitor reaches in
+    const ready = (list) => list.forEach((s) => { s.hidden = false; });
     root.style.setProperty('--showcase-ms', STEP + 'ms');
 
     function show(i, focus) {
       current = (i + tabs.length) % tabs.length;
+      ready([slides[current]]);
+      if (played) ready([slides[(current + 1) % tabs.length]]);
       tabs.forEach((t, k) => {
         const on = k === current;
         t.setAttribute('aria-selected', String(on));
@@ -288,8 +297,7 @@
         show(e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : current + move, true);
       }
     });
-    root.addEventListener('pointerenter', stop);
-    root.addEventListener('focusin', stop);
+    ['pointerenter', 'focusin'].forEach((type) => root.addEventListener(type, () => { stop(); ready(slides); }));
     document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
     show(0);
 
@@ -298,6 +306,7 @@
         if (!entries[0].isIntersecting || played) return;
         played = true;
         io.disconnect();
+        ready([slides[1]]);
         tick();
       }, { threshold: 0.55 });
       io.observe(stage);
@@ -310,7 +319,8 @@
     return openModal(img.currentSrc || img.src, link.dataset.title, event);
   };
   // ── tap-to-play videos: the whole picture plays/pauses; native controls appear after the first play ──
-  document.querySelectorAll('video[data-player]').forEach((video) => {
+  const players = [...document.querySelectorAll('video[data-player]')];
+  players.forEach((video) => {
     video.volume = 0.5; // start at half volume (iOS ignores this: its volume is the hardware buttons)
     const box = video.closest('.player');
     const start = () => {
@@ -318,7 +328,10 @@
       video.controls = true;
     };
     const toggle = () => { if (video.paused) video.play().catch(() => {}); else video.pause(); };
-    video.addEventListener('play', start);
+    video.addEventListener('play', () => {
+      start();
+      players.forEach((other) => { if (other !== video) other.pause(); });
+    });
     box?.querySelector('.player-play')?.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); video.play().catch(() => {}); });
     // a transparent layer takes clicks on the picture (browsers differ on whether the video itself toggles);
     // after the first play it stops above the native control bar

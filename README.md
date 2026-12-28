@@ -4,7 +4,7 @@
 
 **AI 풀스택 엔지니어 Juns의 개인 포트폴리오**
 
-[![Live](https://img.shields.io/badge/Live-juns.win-059669?style=flat-square)](https://juns.win/)
+[![Live](https://img.shields.io/badge/Live-juns.win-0a7355?style=flat-square)](https://juns.win/)
 [![Stack](https://img.shields.io/badge/Stack-HTML·CSS·JS-3f4441?style=flat-square)](#)
 [![Hosting](https://img.shields.io/badge/Hosting-Cloudflare-3f4441?style=flat-square)](#)
 
@@ -26,13 +26,14 @@
 
 ## Highlights
 
-- 빌드 도구 없는 **HTML / CSS / JS** 4페이지, 공통 머리말·메뉴는 `version-assets.mjs`가 홈에서 복사
+- 빌드 도구 없는 **HTML / CSS / JS** 5페이지, 공통 머리말·메뉴는 `version-assets.mjs`가 홈에서 복사
 - **PRISM 쇼케이스**: 실제 ERP 화면 7개 + Workspace 협업 화면 4개(수치·이름·댓글 가림, 라이트/다크 각각), 수집 데이터가 한 줄씩 쌓이는 목록
 - **비주얼**: 영상 작은 카드 갤러리 — 코드로 만든 PRISM 소개 영상(챕터), Blender 드론 컨셉 영상 2개
-- 뉴트럴 + 에메랄드 테마, 폰·PC 설정을 따르는 라이트/다크와 직접 고르는 토글, 브라우저 강제 다크 차단
+- 뉴트럴 그레이 + 차분한 초록 하나, Pretendard(쓰는 글자만 담은 파일 하나), 폰·PC 설정을 따르는 라이트/다크와 직접 고르는 토글, 브라우저 강제 다크 차단
 - 페이지 이동은 미리 받아 두기(prefetch·prerender)와 짧은 화면 전환, 같은 페이지 안에서는 스크롤 없이 바로 이동
-- 레이아웃 흔들림(CLS) 0: 새로고침·메뉴 이동·느린 이미지·모바일까지 헤드리스로 점검
-- 정적 파일은 Cloudflare, 영상은 R2(media.juns.win), CSS·JS 1년·이미지 7일 캐시
+- 레이아웃 흔들림(CLS) 0: `scripts/check.mjs`가 12개 문서를 PC·다크·넓은 화면·모바일로 열어 오류·흔들림·넘침과 고친 버그를 점검
+- 보안 헤더(CSP·HSTS·nosniff·frame-ancestors)는 `_headers`, 없는 주소는 `404.html`
+- 정적 파일은 Cloudflare, 영상은 R2(media.juns.win), CSS·JS 1년·이미지·폰트 7일 캐시
 
 ## Featured Work
 
@@ -42,7 +43,8 @@ PRISM Workspace + ERP를 1인 개발로 처음부터 설계·React/TypeScript �
 
 | | |
 |---|---|
-| **홈 `/`** | 소개·경력 요약(기술 칩), PRISM ERP 카드, 개인 프로젝트 3개, 영상 카드 |
+| **홈 `/`** | 소개와 실제 ERP 화면, 숫자 한 줄, 기술 칩, 할 수 있는 일 3묶음(9개), PRISM 공개 페이지, 경력 |
+| **할 수 있는 일 `/work/`** | 분야 9개의 방법·결과·기술 |
 | **개인 프로젝트 `/projects/`** | 공개 프로젝트 6개(ai-analysis, ubuntu-scr-saver, web-ai-usage, app-yt-subs, dpi-bye, stt-whisper), 분야별 필터, 업무 도구와 기록 5개 |
 | **PRISM ERP `/projects/prism/`** | 1인 구축 사례: 데이터 흐름, 실제 화면 쇼케이스(수치 가림), 완성 기능·설계 포인트·기술 스택 |
 | **비주얼 `/visual/`** | 영상 3개를 작은 카드로(옛 `/video/`는 `_redirects`로 이동). 영상 파일은 R2 `juns-media`(media.juns.win)에서 제공 |
@@ -54,21 +56,26 @@ PRISM Workspace + ERP를 1인 개발로 처음부터 설계·React/TypeScript �
 ├── index.html                 # 홈 (공통 머리말·메뉴·푸터의 원본)
 ├── projects/index.html        # 개인 프로젝트 + 업무 도구와 기록
 ├── projects/prism/index.html  # PRISM ERP 사례
+├── work/index.html            # 할 수 있는 일
 ├── visual/index.html          # 비주얼 (영상)
+├── 404.html                   # 없는 주소
 ├── css/site.css               # 토큰·라이트/다크·카드·반응형
 ├── js/app.js                  # 모달·테마·페이지 이동·쇼케이스·필터·챕터
-├── assets/thumbs/             # 프로젝트·기록 썸네일 (webp, 큰 화면은 avif)
-├── assets/shots/              # ERP 화면 (수치 가림, 라이트/다크)
+├── assets/thumbs/             # 프로젝트·기록 썸네일 (새 그림은 avif)
+├── assets/shots/              # ERP 화면 (수치·이름 가림, 라이트/다크)
+├── assets/fonts/              # Pretendard 부분 글꼴
+├── assets/og.jpg              # 링크 미리보기 그림
 ├── assets/video/              # 영상 포스터·자막 (영상 파일은 R2)
 ├── journey/                   # 업무 기록 HTML 문서
 ├── resume/resume.html         # 이력서
-├── _headers                   # Cloudflare 캐시 규칙
+├── _headers                   # Cloudflare 캐시·보안 헤더
 ├── cloudflare.config.ts       # Cloudflare Worker 설정 (juns, cf CLI)
-├── scripts/version-assets.mjs # 공통 블록 복사 + CSS/JS 버전
+├── scripts/version-assets.mjs # 공통 블록 복사 + 폰트/CSS/JS 버전 + 빠진 글자 알림
+├── scripts/subset-font.sh     # 쓰는 글자만 담아 폰트 다시 만들기
+├── scripts/check.mjs          # 헤드리스 점검, --shots로 미리보기 그림
 ├── scripts/deploy-cf.sh       # 커밋된 HEAD를 Cloudflare에 배포
 ├── scripts/hooks/post-commit  # main 커밋 시 자동 배포
-├── content.md                 # 콘텐츠 수정 안내
-└── docs/tech-stack.md         # 기술 상세
+└── content.md                 # 콘텐츠 수정 안내
 ```
 
 ## Local
@@ -79,15 +86,13 @@ python3 -m http.server 4173
 
 브라우저에서 루트를 열면 됩니다.
 
-CSS·JS나 공통 블록을 고친 뒤 게시 전에 `node scripts/version-assets.mjs`를 실행하세요. 홈의 공통 블록을 다른 페이지에 복사하고, 파일 내용에 따른 버전을 URL에 붙여 이전 캐시와 섞이지 않게 합니다.
+CSS·JS나 공통 블록을 고친 뒤 게시 전에 `node scripts/version-assets.mjs`를 실행하세요. 홈의 공통 블록을 다른 페이지에 복사하고, 파일 내용에 따른 버전을 URL에 붙여 이전 캐시와 섞이지 않게 합니다. 폰트에 없는 글자가 있다고 나오면 `scripts/subset-font.sh`를 실행합니다.
+
+게시 전 점검: `NODE_PATH=<playwright가 설치된 폴더>/node_modules node scripts/check.mjs` (`--shots`를 붙이면 README와 링크 미리보기 그림도 새로 찍음)
 
 ## Deploy
 
 juns.win은 Cloudflare에 직접 업로드합니다. `main`에 커밋하면 `post-commit` 훅이 `scripts/deploy-cf.sh`를 실행해 커밋된 HEAD만 바로 올립니다(작업 중 파일은 제외). 처음 클론한 뒤 한 번 `git config core.hooksPath scripts/hooks`를 실행해 훅을 켜고, 배포 없이 커밋하려면 `SKIP_DEPLOY=1 git commit ...`을 씁니다. 수동 배포는 `scripts/deploy-cf.sh`. 백업은 `~/code` 전체 백업(R2 `code-backup`)에 포함됩니다. GitHub는 링크용이고, savvy773.github.io는 juns.win으로 이동만 시킵니다.
-
-## Docs
-
-- [기술 스택 상세](docs/tech-stack.md)
 
 ## License
 

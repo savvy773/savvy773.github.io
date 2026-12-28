@@ -11,20 +11,21 @@
 <meta property="og:title" content="개인 프로젝트 — Juns">
 <meta property="og:description" content="로컬 AI 도구, 업무 자동화, Windows·Ubuntu 개발 유틸리티 등 Juns가 GitHub에 공개한 개인 프로젝트 6개.">
 <meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="개인 프로젝트 — Juns">
 <meta name="twitter:description" content="로컬 AI 도구, 업무 자동화, Windows·Ubuntu 개발 유틸리티 등 Juns가 GitHub에 공개한 개인 프로젝트 6개.">
 <link rel="canonical" href="https://juns.win/projects/">
 <!-- shared:head -->
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f5f6f4">
+<meta name="theme-color" content="#f6f7f6">
+<meta property="og:image" content="https://juns.win/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'})()</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23059669'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-weight='700' font-size='16' fill='%23ffffff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=optional">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a7355'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-weight='700' font-size='16' fill='%23ffffff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/pretendard.woff2?v=5c3da2c17d44" as="font" type="font/woff2" crossorigin>
 <script type="speculationrules">{"prefetch":[{"urls":["/","/projects/","/projects/prism/"],"eagerness":"eager"}],"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/resume/*"}},{"not":{"href_matches":"/journey/*"}},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
-<link rel="stylesheet" href="/css/site.css?v=9e60e357372b">
+<link rel="stylesheet" href="/css/site.css?v=964e8adfed18">
 <!-- /shared:head -->
 </head>
 <body data-page="projects">
@@ -41,8 +42,6 @@
     </symbol>
   </svg>
 <!-- /shared:sprite -->
-
-  <div class="mesh-tint" aria-hidden="true"></div>
 
 <!-- shared:topbar -->
   <header class="topbar">
@@ -74,6 +73,7 @@
 <!-- /shared:topbar -->
 
   <div class="wrap" id="top">
+  <main>
     <section class="reveal-section page-section" id="repos">
       <div class="section-head">
         <h1 class="page-title">개인 프로젝트</h1>
@@ -86,10 +86,11 @@
         <button type="button" data-filter="utility" aria-pressed="false"><span class="map-label">개발 유틸리티 <strong>2</strong></span><span class="map-track" aria-hidden="true"><span style="--share: 33%"></span></span><span class="map-flow">시스템·네트워크 → 모니터링과 연결</span></button>
       </div>
       <p class="project-result" role="status" aria-live="polite">전체 프로젝트 6개</p>
+      <h2 class="sr-only">프로젝트 목록</h2>
       <div class="repo-grid">
 
         <article class="repo-card glass" data-project="ai-analysis" data-category="ai">
-          <img class="repo-thumb" src="/assets/thumbs/ai-analysis.webp" width="960" height="1147" alt="AI 모델 점수·비용·응답 시간 비교 화면" fetchpriority="high">
+          <img class="repo-thumb" src="/assets/thumbs/ai-analysis.avif" width="960" height="1147" alt="AI 모델 점수·비용·응답 시간 비교 화면" fetchpriority="high">
           <div class="repo-body">
             <div class="repo-head"><svg class="icon-gh" aria-hidden="true"><use href="#icon-github"/></svg><h3><a href="https://github.com/savvy773/ai-analysis" target="_blank" rel="noopener noreferrer">ai-analysis</a></h3><span class="repo-live">Source</span></div>
             <p class="repo-desc">AI 모델의 성능·코딩 점수·응답 시간·비용을 비교하는 로컬 브라우저 리포트. 필터와 즐겨찾기로 모델 선택을 돕습니다.</p>
@@ -100,7 +101,7 @@
 
 
         <article class="repo-card glass" data-project="ubuntu-scr-saver" data-category="utility">
-          <img class="repo-thumb" src="/assets/thumbs/ubuntu-scr-saver.webp" width="960" height="600" alt="Ubuntu 화면 보호기의 시계와 시스템 리소스 모니터">
+          <img class="repo-thumb" src="/assets/thumbs/ubuntu-scr-saver.avif" width="960" height="600" alt="Ubuntu 화면 보호기의 시계와 시스템 리소스 모니터">
           <div class="repo-body">
             <div class="repo-head"><svg class="icon-gh" aria-hidden="true"><use href="#icon-github"/></svg><h3><a href="https://github.com/savvy773/ubuntu-scr-saver" target="_blank" rel="noopener noreferrer">ubuntu-scr-saver</a></h3><span class="repo-live">Source</span></div>
             <p class="repo-desc">CPU·메모리·디스크 사용량, 시계와 영어 문구를 표시하는 Ubuntu 화면 보호기. 시스템 상태를 한눈에 확인합니다.</p>
@@ -160,7 +161,7 @@
               <span class="repo-live">Live</span>
             </div>
             <p class="repo-desc">단축키로 어디서든 실시간 받아쓰기하는 온디바이스 STT 유틸. faster-whisper 기반 GPU 추론, 클라우드 전송 없음.</p>
-            <div class="repo-tags"><span data-icon="python">Py</span><span data-icon="qt">Qt</span><span data-icon="nvidia">CUDA</span></div>
+            <div class="repo-tags"><span data-icon="python">Py</span><span data-icon="nvidia">CUDA</span></div>
           </div>
         <div class="repo-actions"><a href="https://github.com/savvy773/stt-whisper" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://savvy773.github.io/stt-whisper/" target="_blank" rel="noopener noreferrer">미리보기 ↗</a></div>
         </article>
@@ -202,7 +203,7 @@
               <span class="tl-date">2026-04-24</span>
             </span>
             <h3>업무 인수인계 보고서 <span class="go">↗</span></h3>
-            <p>업무 14건 중 11건 인계, 자동화 SW 3종 이관.</p>
+            <p>업무 14건 모두 인계, 자동화 SW 3종 이관.</p>
           </span>
         </a>
 
@@ -232,6 +233,7 @@
       </div>
     </section>
 
+  </main>
 <!-- shared:footer -->
     <footer>
       <span>&copy; 2026 Juns</span>
@@ -259,6 +261,6 @@
     <iframe id="modalIframe" src="about:blank" title="문서 미리보기" loading="lazy"></iframe>
   </dialog>
 <!-- /shared:dialog -->
-  <script src="/js/app.js?v=5f94e7f4e4dd"></script>
+  <script src="/js/app.js?v=23e16900b866"></script>
 </body>
 </html>

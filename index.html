@@ -12,20 +12,21 @@
 <meta property="og:title" content="Juns — Portfolio">
 <meta property="og:description" content="AI 풀스택 엔지니어 Juns의 포트폴리오. AI 에이전트 활용, 업무 자동화, 1인 ERP 구축, 3D·가상 환경·시뮬레이션, 영상 제작.">
 <meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Juns — Portfolio">
 <meta name="twitter:description" content="AI 풀스택 엔지니어 Juns의 포트폴리오. AI 에이전트 활용, 업무 자동화, 1인 ERP 구축, 3D·가상 환경·시뮬레이션, 영상 제작.">
 <link rel="canonical" href="https://juns.win/">
 <!-- shared:head -->
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f5f6f4">
+<meta name="theme-color" content="#f6f7f6">
+<meta property="og:image" content="https://juns.win/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'})()</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23059669'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-weight='700' font-size='16' fill='%23ffffff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=optional">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a7355'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-weight='700' font-size='16' fill='%23ffffff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/pretendard.woff2?v=5c3da2c17d44" as="font" type="font/woff2" crossorigin>
 <script type="speculationrules">{"prefetch":[{"urls":["/","/projects/","/projects/prism/"],"eagerness":"eager"}],"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/resume/*"}},{"not":{"href_matches":"/journey/*"}},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
-<link rel="stylesheet" href="/css/site.css?v=9e60e357372b">
+<link rel="stylesheet" href="/css/site.css?v=964e8adfed18">
 <!-- /shared:head -->
 </head>
 <body data-page="home">
@@ -42,8 +43,6 @@
     </symbol>
   </svg>
 <!-- /shared:sprite -->
-
-  <div class="mesh-tint" aria-hidden="true"></div>
 
 <!-- shared:topbar -->
   <header class="topbar">
@@ -75,11 +74,8 @@
 <!-- /shared:topbar -->
 
   <div class="wrap" id="top">
+  <main>
     <section class="hero">
-      <div class="hero-badge">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span>Portfolio · 2026</span>
-      </div>
       <div class="hero-copy">
       <h1>
         <span class="name-line">Juns</span>
@@ -98,20 +94,19 @@
       </div>
 
       </div>
-      <div class="hero-stats">
-        <div class="stat-card">
-          <span class="stat-num">49</span>
-          <span class="stat-label">ERP 화면 · 1인 구축</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-num">4,900+</span>
-          <span class="stat-label">GitHub 커밋</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-num">1,900+</span>
-          <span class="stat-label">운영 배포</span>
-        </div>
-      </div>
+      <a class="hero-shot" href="/projects/prism/" aria-label="PRISM Workspace + ERP 개발 사례 보기">
+        <span class="hero-shot-pic">
+          <img class="shot-light" src="/assets/thumbs/prism-erp-light.avif" width="960" height="580" alt="PRISM ERP 대시보드 화면(수치 가림)" loading="lazy" fetchpriority="high">
+          <img class="shot-dark" src="/assets/thumbs/prism-erp-dark.avif" width="960" height="580" alt="PRISM ERP 대시보드 화면(수치 가림)" loading="lazy" fetchpriority="high">
+        </span>
+        <span class="hero-shot-cap"><b>PRISM Workspace + ERP</b><span>기획부터 운영까지 1인 구축</span></span>
+      </a>
+      <dl class="hero-nums">
+        <div><dt>ERP 화면</dt><dd>49</dd></div>
+        <div><dt>GitHub 커밋</dt><dd>4,900+</dd></div>
+        <div><dt>운영 배포</dt><dd>1,900+</dd></div>
+        <div><dt>생성형 AI</dt><dd>2022~</dd></div>
+      </dl>
     </section>
 
     <div class="skill-strip" aria-label="기술 스택">
@@ -123,87 +118,36 @@
         <h2>할 수 있는 일</h2>
         <p class="section-sub"><a href="/work/">자세히 보기 →</a></p>
       </div>
-      <div class="cap-grid">
-        <a class="cap-card glass" href="/work/#agent">
-          <span class="cap-kicker">01</span>
-          <strong class="cap-title">AI 에이전트 활용</strong>
-          <span class="cap-desc">여러 코딩 에이전트를 병렬로 돌리고 검증을 통과한 변경만 배포합니다. Claude API 기능을 실무에 붙이고, 운영 데이터와 잇는 MCP 서버도 만들었습니다.</span>
-          <span class="cap-fact">운영 배포 1,900회+ →</span>
-        </a>
-        <a class="cap-card glass" href="/work/#automation">
-          <span class="cap-kicker">02</span>
-          <strong class="cap-title">업무 자동화</strong>
-          <span class="cap-desc">사람이 손으로 옮기고 맞춰 보던 일을 도구로 바꿉니다. 한화에너지에서는 발전소 데이터 작업을 도구 하나로 묶었습니다.</span>
-          <span class="cap-fact">1주 걸리던 일을 1일로 →</span>
-        </a>
-        <a class="cap-card glass" href="/work/#data">
-          <span class="cap-kicker">03</span>
-          <strong class="cap-title">데이터 연동 · 대시보드</strong>
-          <span class="cap-desc">태양광 발전소 운영(O&amp;M) 데이터를 연동하고 대시보드로 보여 줬습니다. 빠진 데이터를 되살리는 일까지 자동으로 처리합니다.</span>
-          <span class="cap-fact">태양광 O&amp;M · 시계열 데이터 →</span>
-        </a>
-        <a class="cap-card glass" href="/work/#erp">
-          <span class="cap-kicker">04</span>
-          <strong class="cap-title">ERP 구축</strong>
-          <span class="cap-desc">매출, 정산, 구매, 재고, 인사와 협업 공간까지. 데이터 모델부터 화면, API, 배포, 운영을 혼자 했습니다.</span>
-          <span class="cap-fact">1인 구축 · 49개 화면 →</span>
-        </a>
-        <a class="cap-card glass" href="/work/#marketing">
-          <span class="cap-kicker">05</span>
-          <strong class="cap-title">상품 디자인 · 마케팅</strong>
-          <span class="cap-desc">쇼룸, 제품 영상, 상품 시트, 후보 디자인을 한곳에 모으고 사내에서 공감으로 고르는 시안 갤러리를 만들었습니다.</span>
-          <span class="cap-fact">쇼룸 · 영상 · 공개 페이지 →</span>
-        </a>
-        <a class="cap-card glass" href="/work/#virtual">
-          <span class="cap-kicker">06</span>
-          <strong class="cap-title">가상 환경</strong>
-          <span class="cap-desc">브라우저에서 걸어 다니는 3D 쇼룸을 만들었습니다. 가구와 조명을 방에 놓고 직접 둘러보며 체험합니다.</span>
-          <span class="cap-fact">사내 쇼룸 · three.js →</span>
-        </a>
-        <a class="cap-card glass" href="/work/#simulation">
-          <span class="cap-kicker">07</span>
-          <strong class="cap-title">시뮬레이션</strong>
-          <span class="cap-desc">물리 엔진으로 사용 상황을 재현하고, 그 힘으로 구조 강도를 계산해 설계안을 비교합니다. 크레인 충돌 시뮬레이션에도 참여했습니다.</span>
-          <span class="cap-fact">MuJoCo · FEM →</span>
-        </a>
-        <a class="cap-card glass" href="/work/#design3d">
-          <span class="cap-kicker">08</span>
-          <strong class="cap-title">제품 3D 설계</strong>
-          <span class="cap-desc">Blender 모델을 코드로 만들어 웹에 올립니다. 부품을 펼치고 합치는 조립 영상까지 같은 모델에서 뽑습니다.</span>
-          <span class="cap-fact">Blender · glTF →</span>
-        </a>
-        <a class="cap-card glass" href="/work/#video">
-          <span class="cap-kicker">09</span>
-          <strong class="cap-title">영상 제작</strong>
-          <span class="cap-desc">코드로 만든 소개 영상, 부품이 펼쳐지는 드론 조립 영상, 직접 만든 Rust + WGSL GPU 렌더러로 뽑은 뮤직비디오.</span>
-          <span class="cap-fact">코드로 만드는 영상 →</span>
-        </a>
+      <div class="can-grid">
+        <div class="can-col glass">
+          <h3>AI와 데이터</h3>
+          <a class="can-row" href="/work/#agent"><strong>AI 에이전트 활용</strong><span class="can-fact">운영 배포 1,900회+</span><span class="can-desc">여러 코딩 에이전트를 병렬로 돌리고 검증을 통과한 변경만 배포합니다. Claude API 기능을 실무에 붙이고, 운영 데이터와 잇는 MCP 서버도 만들었습니다.</span></a>
+          <a class="can-row" href="/work/#automation"><strong>업무 자동화</strong><span class="can-fact">1주 걸리던 일을 1일로</span><span class="can-desc">사람이 손으로 옮기고 맞춰 보던 일을 도구로 바꿉니다. 한화에너지에서는 발전소 데이터 작업을 도구 하나로 묶었습니다.</span></a>
+          <a class="can-row" href="/work/#data"><strong>데이터 연동 · 대시보드</strong><span class="can-fact">태양광 O&amp;M · 시계열 데이터</span><span class="can-desc">태양광 발전소 운영(O&amp;M) 데이터를 연동하고 대시보드로 보여 줬습니다. 빠진 데이터를 되살리는 일까지 자동으로 처리합니다.</span></a>
+        </div>
+        <div class="can-col glass">
+          <h3>제품과 콘텐츠</h3>
+          <a class="can-row" href="/work/#erp"><strong>ERP 구축</strong><span class="can-fact">1인 구축 · 49개 화면</span><span class="can-desc">매출, 정산, 구매, 재고, 인사와 협업 공간까지. 데이터 모델부터 화면, API, 배포, 운영을 혼자 했습니다.</span></a>
+          <a class="can-row" href="/work/#marketing"><strong>상품 디자인 · 마케팅</strong><span class="can-fact">쇼룸 · 영상 · 공개 페이지</span><span class="can-desc">쇼룸, 제품 영상, 상품 시트, 후보 디자인을 한곳에 모으고 사내에서 공감으로 고르는 시안 갤러리를 만들었습니다.</span></a>
+          <a class="can-row" href="/work/#video"><strong>영상 제작</strong><span class="can-fact">코드로 만드는 영상</span><span class="can-desc">코드로 만든 소개 영상, 부품이 펼쳐지는 드론 조립 영상, 직접 만든 Rust + WGSL GPU 렌더러로 뽑은 뮤직비디오.</span></a>
+        </div>
+        <div class="can-col glass">
+          <h3>3D와 시뮬레이션</h3>
+          <a class="can-row" href="/work/#virtual"><strong>가상 환경</strong><span class="can-fact">사내 쇼룸 · three.js</span><span class="can-desc">브라우저에서 걸어 다니는 3D 쇼룸을 만들었습니다. 가구와 조명을 방에 놓고 직접 둘러보며 체험합니다.</span></a>
+          <a class="can-row" href="/work/#simulation"><strong>시뮬레이션</strong><span class="can-fact">MuJoCo · FEM</span><span class="can-desc">물리 엔진으로 사용 상황을 재현하고, 그 힘으로 구조 강도를 계산해 설계안을 비교합니다. 크레인 충돌 시뮬레이션에도 참여했습니다.</span></a>
+          <a class="can-row" href="/work/#design3d"><strong>제품 3D 설계</strong><span class="can-fact">Blender · glTF</span><span class="can-desc">Blender 모델을 코드로 만들어 웹에 올립니다. 부품을 펼치고 합치는 조립 영상까지 같은 모델에서 뽑습니다.</span></a>
+        </div>
       </div>
     </section>
 
     <section class="reveal-section" id="prism">
       <div class="section-head">
         <h2>PRISM</h2>
-        <p class="section-sub">1인으로 만든 사내 Workspace + ERP</p>
+        <p class="section-sub">공개 페이지</p>
       </div>
-      <div class="entry-grid entry-grid--one">
-        <a class="entry-card glass" href="/projects/prism/">
-          <span class="entry-media">
-            <img class="shot-light" src="/assets/thumbs/prism-erp-light.webp" width="960" height="580" alt="PRISM ERP 대시보드 화면(수치 가림)">
-            <img class="shot-dark" src="/assets/thumbs/prism-erp-dark.webp" width="960" height="580" alt="" aria-hidden="true">
-          </span>
-          <span class="entry-body">
-            <span class="entry-kicker">사내 프로젝트 · 웹 개발 완료</span>
-            <strong class="entry-title">PRISM Workspace + ERP</strong>
-            <span class="entry-desc">기획부터 배포까지 1인으로 만든 사내 플랫폼. 쇼핑몰·이카운트 자동 수집, 정산·경영 보고, 구매 결재·재고·CS까지 이어집니다.</span>
-            <span class="entry-facts"><span><b>1인</b> 설계·개발·운영</span><span><b>3개</b> 서비스</span><span><b>49개</b> ERP 화면</span></span>
-            <span class="entry-go">개발 사례 보기 →</span>
-          </span>
-        </a>
-      </div>
-      <div class="mini-showcase-grid cap-follow">
+      <div class="mini-showcase-grid">
         <a class="mini-showcase-card glass" href="https://page.prismlight.win/marketing/" target="_blank" rel="noopener noreferrer">
-          <img class="mini-showcase-thumb" src="/assets/thumbs/prism-marketing.webp" alt="PRISM 마케팅 페이지 첫 화면" loading="lazy" decoding="async">
+          <img class="mini-showcase-thumb" src="/assets/thumbs/prism-marketing.webp" width="640" height="320" alt="PRISM 마케팅 페이지 첫 화면" loading="lazy" decoding="async">
           <div class="mini-showcase-body">
             <span class="mini-showcase-kicker">쇼룸 · 영상 · 3D · 시안</span>
             <strong class="mini-showcase-title">PRISM 마케팅</strong>
@@ -212,7 +156,7 @@
           </div>
         </a>
         <a class="mini-showcase-card glass" href="https://page.prismlight.win/" target="_blank" rel="noopener noreferrer">
-          <img class="mini-showcase-thumb" src="/assets/thumbs/prism-intro.webp" alt="PRISM 소개 페이지 첫 화면" loading="lazy" decoding="async">
+          <img class="mini-showcase-thumb" src="/assets/thumbs/prism-intro.webp" width="640" height="320" alt="PRISM 소개 페이지 첫 화면" loading="lazy" decoding="async">
           <div class="mini-showcase-body">
             <span class="mini-showcase-kicker">공개 소개 페이지</span>
             <strong class="mini-showcase-title">PRISM 소개</strong>
@@ -267,10 +211,9 @@
     <nav class="more-links" aria-label="더 보기">
       <a href="/projects/">개인 프로젝트 6개 →</a>
       <a href="/visual/">영상 →</a>
-      <a href="https://github.com/savvy773" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      <a href="https://www.linkedin.com/in/juns-dev/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
     </nav>
 
+  </main>
 <!-- shared:footer -->
     <footer>
       <span>&copy; 2026 Juns</span>
@@ -298,6 +241,6 @@
     <iframe id="modalIframe" src="about:blank" title="문서 미리보기" loading="lazy"></iframe>
   </dialog>
 <!-- /shared:dialog -->
-  <script src="/js/app.js?v=5f94e7f4e4dd"></script>
+  <script src="/js/app.js?v=23e16900b866"></script>
 </body>
 </html>

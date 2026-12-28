@@ -1,0 +1,120 @@
+// Headless check of the whole site on a local server that applies _headers, before publishing.
+//   NODE_PATH=<dir>/node_modules node scripts/check.mjs           (dir: any project with playwright installed)
+//   … node scripts/check.mjs --shots                              also re-takes the README preview and the link-preview picture
+// Fails on: page errors, missing files, layout shift, sideways overflow, and the bugs fixed on 2026-12-28.
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import { extname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+const root = fileURLToPath(new URL('../', import.meta.url));
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.avif': 'image/avif', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.vtt': 'text/vtt', '.woff2': 'font/woff2' };
+const everyPage = Object.fromEntries(readFileSync(join(root, '_headers'), 'utf8').split(/^\/\*\n/m)[1].split(/^[^ ]/m)[0]
+  .trim().split('\n').map((line) => line.trim().split(/: (.*)/)));
+delete everyPage['Strict-Transport-Security'];
+
+const server = createServer((req, res) => {
+  let file = join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+  if (file.endsWith('/')) file += 'index.html';
+  const found = file.startsWith(root) && existsSync(file) && statSync(file).isFile();
+  if (!found) file = join(root, '404.html');
+  res.writeHead(found ? 200 : 404, { ...everyPage, 'Content-Type': types[extname(file)] ?? 'application/octet-stream' });
+  createReadStream(file).pipe(res);
+});
+await new Promise((done) => server.listen(0, '127.0.0.1', done));
+const base = process.env.SITE ?? `http://127.0.0.1:${server.address().port}`;
+const browser = await chromium.launch();
+const problems = [];
+const expect = (ok, what) => { if (!ok) problems.push(what); };
+const wait = (page, ms) => page.waitForTimeout(ms);
+
+const pages = ['/', '/work/', '/projects/', '/projects/prism/', '/visual/', '/resume/resume.html', '/404.html',
+  '/journey/juns-review.html', '/journey/hw-ssh-security.html', '/journey/hw-handover-report.html', '/journey/hw-heis-tool-guide.html', '/journey/hw-opc-isl-guide.html'];
+const views = [['desktop', 1085, 1270, 'light'], ['dark', 1085, 1270, 'dark'], ['wide', 2560, 1300, 'light'], ['phone', 390, 844, 'light']];
+for (const [name, width, height, colorScheme] of views) {
+  const context = await browser.newContext({ viewport: { width, height }, colorScheme, isMobile: name === 'phone', hasTouch: name === 'phone' });
+  await context.route(/fonts\.(googleapis|gstatic)\.com/, (route) => route.fulfill({ contentType: 'text/css', body: '' })); // no waiting on the network
+  await context.addInitScript(() => {
+    window.shift = 0;
+    new PerformanceObserver((list) => list.getEntries().forEach((e) => { if (!e.hadRecentInput) window.shift += e.value; })).observe({ type: 'layout-shift', buffered: true });
+  });
+  for (const path of pages) {
+    const page = await context.newPage();
+    const at = `${name} ${path}`;
+    page.on('pageerror', (e) => problems.push(`${at}: ${e.message}`));
+    page.on('console', (m) => { if (m.type() === 'error') problems.push(`${at}: ${m.text()}`); });
+    await page.goto(base + path);
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 50)); }
+      scrollTo(0, 0);
+    });
+    await wait(page, 300);
+    const seen = await page.evaluate(() => ({ shift: window.shift, over: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
+    expect(seen.shift < 0.001 || path.startsWith('/journey/'), `${at}: layout shift ${seen.shift.toFixed(4)}`);
+    expect(seen.over <= 1 || path.startsWith('/journey/'), `${at}: ${seen.over}px wider than the screen`);
+    await page.close();
+  }
+  await context.close();
+}
+
+const context = await browser.newContext({ viewport: { width: 1085, height: 1270 }, colorScheme: 'light' });
+{
+  const page = await context.newPage();
+  await page.goto(`${base}/projects/`);
+  await page.goto(`${base}/`);
+  const before = await page.evaluate(() => history.length);
+  const shown = () => page.evaluate(() => document.getElementById('modalIframe').contentWindow.location.pathname);
+  await page.click('.nav-cta');
+  await wait(page, 600);
+  await page.click('.modal-close');
+  await wait(page, 60);
+  await page.click('.nav-cta');
+  await wait(page, 700);
+  expect((await shown()).startsWith('/resume/'), 'resume window is blank when reopened at once');
+  await page.click('.modal-close');
+  await wait(page, 400);
+  expect(await page.evaluate(() => history.length) === before, 'the resume window adds browser history');
+  await page.goBack({ timeout: 5000 }).catch(() => {});
+  expect(page.url().endsWith('/projects/'), 'Back after the resume window does not leave the page');
+
+  const other = await context.newPage();
+  await other.goto(`${base}/work/`);
+  await page.click('.theme-toggle');
+  await wait(other, 300);
+  expect(await other.evaluate(() => document.documentElement.dataset.theme) === 'dark', 'theme change does not reach the other open tab');
+  await page.click('.theme-toggle');
+
+  await page.goto(`${base}/visual/`);
+  const both = await page.evaluate(() => {
+    const [a, b] = document.querySelectorAll('video');
+    let paused = false;
+    a.pause = () => { paused = true; };
+    b.dispatchEvent(new Event('play'));
+    return paused;
+  });
+  expect(both, 'a second video does not pause the first');
+
+  const missing = await page.goto(`${base}/no-such-page/`);
+  expect(missing.status() === 404 && await page.locator('.not-found').count() === 1, 'unknown address has no 404 page');
+
+  const loaded = [];
+  page.on('request', (r) => { if (r.url().includes('/assets/shots/')) loaded.push(r.url()); });
+  await page.goto(`${base}/projects/prism/`);
+  await wait(page, 600);
+  expect(loaded.length <= 5 && loaded.every((u) => u.includes('-light')), `PRISM page loads ${loaded.length} screenshots at once`);
+}
+
+if (process.argv.includes('--shots') && !problems.length) {
+  for (const [file, width, height] of [['assets/og.jpg', 1200, 630], ['.github/preview.jpg', 1440, 900]]) {
+    const page = await browser.newPage({ viewport: { width, height }, colorScheme: 'light', deviceScaleFactor: 1 });
+    await page.goto(`${base}/`);
+    await wait(page, 800);
+    await page.screenshot({ path: join(root, file), type: 'jpeg', quality: 86 });
+  }
+}
+await browser.close();
+server.close();
+console.log(problems.length ? problems.join('\n') : `OK: ${pages.length} pages × ${views.length} screens, 7 behaviours`);
+process.exitCode = problems.length ? 1 : 0;

@@ -11,20 +11,21 @@
 <meta property="og:title" content="PRISM Workspace + ERP — Juns">
 <meta property="og:description" content="기획부터 배포까지 1인으로 만든 사내 Workspace + ERP. 실제 화면(수치 가림), 데이터 흐름, 설계 포인트와 기술 스택.">
 <meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PRISM Workspace + ERP — Juns">
 <meta name="twitter:description" content="기획부터 배포까지 1인으로 만든 사내 Workspace + ERP. 실제 화면(수치 가림), 데이터 흐름, 설계 포인트와 기술 스택.">
 <link rel="canonical" href="https://juns.win/projects/prism/">
 <!-- shared:head -->
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f5f6f4">
+<meta name="theme-color" content="#f6f7f6">
+<meta property="og:image" content="https://juns.win/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'})()</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23059669'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-weight='700' font-size='16' fill='%23ffffff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=optional">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a7355'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-weight='700' font-size='16' fill='%23ffffff' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="/assets/fonts/pretendard.woff2?v=5c3da2c17d44" as="font" type="font/woff2" crossorigin>
 <script type="speculationrules">{"prefetch":[{"urls":["/","/projects/","/projects/prism/"],"eagerness":"eager"}],"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/resume/*"}},{"not":{"href_matches":"/journey/*"}},{"not":{"href_matches":"/assets/*"}}]},"eagerness":"moderate"}]}</script>
-<link rel="stylesheet" href="/css/site.css?v=9e60e357372b">
+<link rel="stylesheet" href="/css/site.css?v=964e8adfed18">
 <!-- /shared:head -->
 </head>
 <body data-page="prism">
@@ -41,8 +42,6 @@
     </symbol>
   </svg>
 <!-- /shared:sprite -->
-
-  <div class="mesh-tint" aria-hidden="true"></div>
 
 <!-- shared:topbar -->
   <header class="topbar">
@@ -74,6 +73,7 @@
 <!-- /shared:topbar -->
 
   <div class="wrap" id="top">
+  <main>
     <section class="reveal-section page-section" id="prism">
       <article class="prism-feature glass" aria-labelledby="prismFeatureTitle">
         <div class="prism-feature-copy">
@@ -120,9 +120,9 @@
               <span class="showcase-badge">실제 화면 · 수치 가림</span>
             </div>
             <div class="showcase-view">
-              <a class="showcase-slide is-active" id="showcaseSlide-dashboard" role="tabpanel" aria-labelledby="showcaseTab-dashboard" data-title="ERP · 대시보드" href="/assets/shots/prism-erp-dashboard-light.webp" onclick="return openShot(this, event)">
-                <img class="shot-light" src="/assets/shots/prism-erp-dashboard-light.webp" width="1440" height="870" alt="PRISM ERP 대시보드: 사업부 매출, 결제 KPI, 일별 결제 차트, 결제수단 비중, 상품 TOP 8, 최근 수집 주문(수치 가림)">
-                <img class="shot-dark" src="/assets/shots/prism-erp-dashboard.webp" aria-hidden="true" width="1440" height="870" alt="">
+              <a class="showcase-slide is-active" id="showcaseSlide-dashboard" role="tabpanel" aria-labelledby="showcaseTab-dashboard" data-title="ERP · 대시보드" href="/assets/shots/prism-erp-dashboard-light.avif" onclick="return openShot(this, event)">
+                <img class="shot-light" src="/assets/shots/prism-erp-dashboard-light.avif" width="1440" height="870" alt="PRISM ERP 대시보드: 사업부 매출, 결제 KPI, 일별 결제 차트, 결제수단 비중, 상품 TOP 8, 최근 수집 주문(수치 가림)" loading="lazy" fetchpriority="high">
+                <img class="shot-dark" src="/assets/shots/prism-erp-dashboard.avif" aria-hidden="true" width="1440" height="870" alt="" loading="lazy" fetchpriority="high">
               </a>
               <div class="showcase-slide showcase-feed" id="showcaseSlide-collect" role="tabpanel" aria-labelledby="showcaseTab-collect" hidden data-title="ERP · Cafe24 주문 수집" style="--rows:14">
                 <div class="feed-head">
@@ -151,21 +151,21 @@
                   </tbody>
                 </table>
               </div>
-              <a class="showcase-slide" id="showcaseSlide-schedule" role="tabpanel" aria-labelledby="showcaseTab-schedule" hidden data-title="ERP · 관리 › 수집" href="/assets/shots/prism-erp-collect-light.webp" onclick="return openShot(this, event)">
-                <img class="shot-light" src="/assets/shots/prism-erp-collect-light.webp" width="1440" height="1150" alt="PRISM ERP 수집 관리 화면: 오늘 수집 일정 타임라인, 이카운트·Cafe24·Shopify 소스별 실행 주기와 마지막·다음 실행(건수·금액 가림)" loading="lazy" decoding="async">
-                <img class="shot-dark" src="/assets/shots/prism-erp-collect.webp" aria-hidden="true" width="1440" height="1150" alt="" loading="lazy" decoding="async">
+              <a class="showcase-slide" id="showcaseSlide-schedule" role="tabpanel" aria-labelledby="showcaseTab-schedule" hidden data-title="ERP · 관리 › 수집" href="/assets/shots/prism-erp-collect-light.avif" onclick="return openShot(this, event)">
+                <img class="shot-light" src="/assets/shots/prism-erp-collect-light.avif" width="1440" height="1150" alt="PRISM ERP 수집 관리 화면: 오늘 수집 일정 타임라인, 이카운트·Cafe24·Shopify 소스별 실행 주기와 마지막·다음 실행(건수·금액 가림)" loading="lazy" decoding="async">
+                <img class="shot-dark" src="/assets/shots/prism-erp-collect.avif" aria-hidden="true" width="1440" height="1150" alt="" loading="lazy" decoding="async">
               </a>
-              <a class="showcase-slide" id="showcaseSlide-monthly" role="tabpanel" aria-labelledby="showcaseTab-monthly" hidden data-title="ERP · 월간 실적" href="/assets/shots/prism-erp-monthly-v2-light.webp" onclick="return openShot(this, event)">
-                <img class="shot-light" src="/assets/shots/prism-erp-monthly-v2-light.webp" width="1440" height="900" alt="PRISM ERP 월간 실적: 13개월 사업부별 누적 막대 차트, 사업부 비중 도넛, 사업부 매출 표와 추이 스파크라인, 재경 검수(수치 가림)" loading="lazy" decoding="async">
-                <img class="shot-dark" src="/assets/shots/prism-erp-monthly-v2.webp" aria-hidden="true" width="1440" height="900" alt="" loading="lazy" decoding="async">
+              <a class="showcase-slide" id="showcaseSlide-monthly" role="tabpanel" aria-labelledby="showcaseTab-monthly" hidden data-title="ERP · 월간 실적" href="/assets/shots/prism-erp-monthly-v2-light.avif" onclick="return openShot(this, event)">
+                <img class="shot-light" src="/assets/shots/prism-erp-monthly-v2-light.avif" width="1440" height="900" alt="PRISM ERP 월간 실적: 13개월 사업부별 누적 막대 차트, 사업부 비중 도넛, 사업부 매출 표와 추이 스파크라인, 재경 검수(수치 가림)" loading="lazy" decoding="async">
+                <img class="shot-dark" src="/assets/shots/prism-erp-monthly-v2.avif" aria-hidden="true" width="1440" height="900" alt="" loading="lazy" decoding="async">
               </a>
-              <a class="showcase-slide" id="showcaseSlide-portfolio" role="tabpanel" aria-labelledby="showcaseTab-portfolio" hidden data-title="ERP · 품목 포트폴리오" href="/assets/shots/prism-erp-portfolio-v2-light.webp" onclick="return openShot(this, event)">
-                <img class="shot-light" src="/assets/shots/prism-erp-portfolio-v2-light.webp" width="1440" height="910" alt="PRISM ERP 품목 포트폴리오: 판매량·매출 로그 산점도 4분면, 자동 전략 제안, 분면별 상위 품목(수치 가림)" loading="lazy" decoding="async">
-                <img class="shot-dark" src="/assets/shots/prism-erp-portfolio-v2.webp" aria-hidden="true" width="1440" height="910" alt="" loading="lazy" decoding="async">
+              <a class="showcase-slide" id="showcaseSlide-portfolio" role="tabpanel" aria-labelledby="showcaseTab-portfolio" hidden data-title="ERP · 품목 포트폴리오" href="/assets/shots/prism-erp-portfolio-v2-light.avif" onclick="return openShot(this, event)">
+                <img class="shot-light" src="/assets/shots/prism-erp-portfolio-v2-light.avif" width="1440" height="910" alt="PRISM ERP 품목 포트폴리오: 판매량·매출 로그 산점도 4분면, 자동 전략 제안, 분면별 상위 품목(수치 가림)" loading="lazy" decoding="async">
+                <img class="shot-dark" src="/assets/shots/prism-erp-portfolio-v2.avif" aria-hidden="true" width="1440" height="910" alt="" loading="lazy" decoding="async">
               </a>
-              <a class="showcase-slide" id="showcaseSlide-traffic" role="tabpanel" aria-labelledby="showcaseTab-traffic" hidden data-title="ERP · Cafe24 접속 통계" href="/assets/shots/prism-erp-traffic-light.webp" onclick="return openShot(this, event)">
-                <img class="shot-light" src="/assets/shots/prism-erp-traffic-light.webp" width="1440" height="900" alt="PRISM ERP Cafe24 접속 통계: 일별 방문·검색 유입 추이, 브랜드명 아닌 검색어 유입, 유입 도메인과 검색어 비교 표(수치 가림)" loading="lazy" decoding="async">
-                <img class="shot-dark" src="/assets/shots/prism-erp-traffic.webp" aria-hidden="true" width="1440" height="900" alt="" loading="lazy" decoding="async">
+              <a class="showcase-slide" id="showcaseSlide-traffic" role="tabpanel" aria-labelledby="showcaseTab-traffic" hidden data-title="ERP · Cafe24 접속 통계" href="/assets/shots/prism-erp-traffic-light.avif" onclick="return openShot(this, event)">
+                <img class="shot-light" src="/assets/shots/prism-erp-traffic-light.avif" width="1440" height="900" alt="PRISM ERP Cafe24 접속 통계: 일별 방문·검색 유입 추이, 브랜드명 아닌 검색어 유입, 유입 도메인과 검색어 비교 표(수치 가림)" loading="lazy" decoding="async">
+                <img class="shot-dark" src="/assets/shots/prism-erp-traffic.avif" aria-hidden="true" width="1440" height="900" alt="" loading="lazy" decoding="async">
               </a>
               <a class="showcase-slide" id="showcaseSlide-shortage" role="tabpanel" aria-labelledby="showcaseTab-shortage" hidden data-title="ERP · 구매·재고 › 부족 계산" data-badge="실제 화면 · 품번·수량 가림" href="/assets/shots/prism-erp-shortage-light.webp" onclick="return openShot(this, event)">
                 <img class="shot-light" src="/assets/shots/prism-erp-shortage-light.webp" width="1440" height="900" alt="PRISM ERP 부족 계산: 열린 생산계획(MPS)과 BOM으로 부품별 필요·재고·발주 잔량·부족 수량 계산(품번·수량 가림)" loading="lazy" decoding="async">
@@ -210,7 +210,7 @@
         </div>
         <div class="prism-detail">
           <div class="prism-block">
-            <h4 id="prismBuiltTitle">완성한 기능</h4>
+            <h3 id="prismBuiltTitle">완성한 기능</h3>
             <ul>
               <li><b>Workspace</b> 문서 공간 · 주간업무 · 팀 일정·체크리스트 · 1:1 메시지 · 문의 게시판 · 마케팅 갤러리 · 알림</li>
               <li><b>데이터 수집</b> Cafe24 · Shopify · 스마트스토어 · 이카운트 · Amaranth · SharePoint BOM 자동 수집 (API · Playwright)</li>
@@ -223,7 +223,7 @@
             <p class="prism-next">다음 단계: 생산 관리 · 전표·결산 · 근태·총무 · 손익 분석</p>
           </div>
           <div class="prism-block">
-            <h4 id="prismDesignTitle">설계 포인트</h4>
+            <h3 id="prismDesignTitle">설계 포인트</h3>
             <ul>
               <li>WEB · ERP · Auth 분리, 공통 세션으로 한 번 로그인</li>
               <li>서비스마다 UI와 API를 이미지 하나로 배포, 태그 하나로 롤백</li>
@@ -235,7 +235,7 @@
             </ul>
           </div>
           <div class="prism-block">
-            <h4 id="prismStackTitle">기술 스택</h4>
+            <h3 id="prismStackTitle">기술 스택</h3>
             <dl class="prism-stack">
               <dt>Frontend</dt><dd><span data-icon="react">React</span><span data-icon="typescript">TypeScript</span><span data-icon="vite">Vite</span><span data-icon="tanstack">TanStack</span><span data-icon="tailwindcss">Tailwind</span><span data-icon="apacheecharts">ECharts</span></dd>
               <dt>Backend</dt><dd><span data-icon="python">Python</span><span data-icon="fastapi">FastAPI</span><span data-icon="pydantic">Pydantic</span><span data-icon="sqlalchemy">SQLAlchemy</span><span>Alembic</span></dd>
@@ -247,6 +247,7 @@
       </article>
     </section>
 
+  </main>
 <!-- shared:footer -->
     <footer>
       <span>&copy; 2026 Juns</span>
@@ -274,6 +275,6 @@
     <iframe id="modalIframe" src="about:blank" title="문서 미리보기" loading="lazy"></iframe>
   </dialog>
 <!-- /shared:dialog -->
-  <script src="/js/app.js?v=5f94e7f4e4dd"></script>
+  <script src="/js/app.js?v=23e16900b866"></script>
 </body>
 </html>
